@@ -3,391 +3,462 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>UP Board 3D Study Hub — Class 10th & 12th</title>
+  <title>GSP LEARNING HUB — यूपी बोर्ड कक्षा 10 व 12</title>
   <style>
     :root {
-      --bg-dark: #070913;
-      --bg-card: rgba(20, 26, 48, 0.72);
-      --border-glow: rgba(99, 179, 237, 0.25);
+      --bg-dark: #060813;
+      --bg-card: rgba(18, 25, 48, 0.78);
+      --border-3d: rgba(56, 189, 248, 0.34);
       --primary: #4f46e5;
-      --accent: #06b6d4;
-      --accent-2: #f43f5e;
+      --cyan: #06b6d4;
+      --rose: #f43f5e;
+      --gold: #f59e0b;
       --text-main: #f8fafc;
-      --text-muted: #94a3b8;
+      --text-muted: #cbd5e1;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      font-family: 'Noto Sans Devanagari', 'Mangal', 'Segoe UI', system-ui, sans-serif;
     }
 
     body {
-      background: radial-gradient(circle at top right, #131b3a, var(--bg-dark) 60%);
+      background: radial-gradient(circle at 80% 10%, #172554, var(--bg-dark) 62%);
       color: var(--text-main);
       min-height: 100vh;
       overflow-x: hidden;
-      perspective: 1200px;
+      perspective: 1400px;
     }
 
-    /* Background Animated 3D Orbs */
+    /* Animated 3D Background Shapes */
     .orb {
       position: fixed;
       border-radius: 50%;
-      filter: blur(80px);
+      filter: blur(85px);
       z-index: -1;
-      opacity: 0.45;
-      animation: floatOrb 12s infinite alternate ease-in-out;
+      opacity: 0.42;
+      animation: float3dOrb 11s infinite alternate cubic-bezier(0.45, 0.05, 0.55, 0.95);
     }
+
     .orb-1 {
-      width: 340px;
-      height: 340px;
+      width: 360px;
+      height: 360px;
       background: #4f46e5;
-      top: -60px;
+      top: -80px;
       left: -80px;
     }
+
     .orb-2 {
-      width: 300px;
-      height: 300px;
+      width: 320px;
+      height: 320px;
       background: #06b6d4;
-      bottom: 5%;
-      right: -60px;
-      animation-delay: -5s;
+      bottom: 4%;
+      right: -70px;
+      animation-delay: -4s;
     }
 
-    @keyframes floatOrb {
-      0% { transform: translate3d(0, 0, 0) scale(1); }
-      100% { transform: translate3d(40px, -30px, 50px) scale(1.12); }
+    .orb-3 {
+      width: 240px;
+      height: 240px;
+      background: #f43f5e;
+      top: 45%;
+      left: 50%;
+      opacity: 0.22;
+      animation-delay: -7s;
     }
 
-    /* Navbar */
+    @keyframes float3dOrb {
+      0% { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+      100% { transform: translate3d(45px, -35px, 60px) scale(1.15) rotate(12deg); }
+    }
+
+    /* Top Highlighted Header */
     header {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
+      gap: 14px;
       padding: 18px 6%;
-      backdrop-filter: blur(14px);
-      background: rgba(7, 9, 19, 0.65);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(16px);
+      background: rgba(6, 8, 19, 0.78);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.22);
       position: sticky;
       top: 0;
       z-index: 100;
     }
 
-    .logo {
-      font-size: 1.35rem;
-      font-weight: 800;
-      letter-spacing: 0.5px;
-      background: linear-gradient(90deg, #38bdf8, #818cf8);
+    .top-brand-box {
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .top-brand-box:hover {
+      transform: translateY(-2px) scale(1.02);
+    }
+
+    .brand-highlight {
+      font-size: clamp(1.5rem, 3.2vw, 2.2rem);
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      background: linear-gradient(90deg, #38bdf8, #a78bfa, #fb7185, #fbbf24);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      cursor: pointer;
+      text-shadow: 0 10px 28px rgba(56, 189, 248, 0.28);
+      line-height: 1.15;
+    }
+
+    .brand-sub-tag {
+      font-size: 0.85rem;
+      color: #7dd3fc;
+      font-weight: 700;
+      margin-top: 2px;
     }
 
     .nav-pill {
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      color: var(--text-main);
-      padding: 8px 16px;
+      background: linear-gradient(135deg, rgba(79, 70, 229, 0.35), rgba(6, 182, 212, 0.35));
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #ffffff;
+      padding: 10px 18px;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.92rem;
+      font-weight: 700;
       cursor: pointer;
-      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .nav-pill:hover {
-      background: var(--primary);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(79, 70, 229, 0.4);
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 8px 20px rgba(6, 182, 212, 0.18);
     }
 
-    /* Main Container */
+    .nav-pill:hover {
+      transform: translateY(-3px) scale(1.04);
+      box-shadow: 0 14px 28px rgba(79, 70, 229, 0.45);
+    }
+
     .container {
-      max-width: 1120px;
+      max-width: 1160px;
       margin: 0 auto;
-      padding: 36px 20px 80px;
+      padding: 36px 20px 90px;
     }
 
     /* 3D Hero Section */
     .hero-wrapper {
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
-      gap: 32px;
+      gap: 34px;
       align-items: center;
-      margin-bottom: 48px;
+      margin-bottom: 52px;
     }
 
-    @media (max-width: 820px) {
+    @media (max-width: 860px) {
       .hero-wrapper {
         grid-template-columns: 1fr;
         text-align: center;
       }
     }
 
-    .hero-text h1 {
-      font-size: clamp(2rem, 4vw, 3.1rem);
-      line-height: 1.18;
+    .hero-banner-title {
+      font-size: clamp(1.9rem, 3.8vw, 2.9rem);
+      font-weight: 900;
+      line-height: 1.25;
       margin-bottom: 14px;
-    }
-
-    .hero-text h1 span {
-      background: linear-gradient(90deg, #06b6d4, #818cf8, #f43f5e);
+      background: linear-gradient(90deg, #ffffff, #7dd3fc, #c4b5fd);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
-    .hero-text p {
-      color: var(--text-muted);
-      font-size: 1.05rem;
-      line-height: 1.6;
-      margin-bottom: 24px;
+    .hero-main-desc {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: #f0f9ff;
+      line-height: 1.65;
+      margin-bottom: 12px;
+      padding: 14px 18px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(79, 70, 229, 0.24), rgba(6, 182, 212, 0.16));
+      border: 1px solid rgba(125, 211, 252, 0.3);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
     }
 
-    /* Interactive 3D Floating Card */
+    .hero-extra-desc {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      line-height: 1.7;
+    }
+        /* Interactive 3D Floating Card */
     .stage-3d {
-      perspective: 1000px;
+      perspective: 1100px;
       display: flex;
       justify-content: center;
     }
 
     .card-3d {
       width: 100%;
-      max-width: 360px;
-      background: linear-gradient(145deg, rgba(30, 41, 82, 0.85), rgba(15, 23, 42, 0.9));
-      border: 1px solid rgba(99, 179, 237, 0.35);
-      border-radius: 24px;
-      padding: 26px;
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.75), 0 0 30px rgba(79, 70, 229, 0.25);
+      max-width: 380px;
+      background: linear-gradient(150deg, rgba(30, 41, 89, 0.92), rgba(11, 16, 36, 0.95));
+      border: 1px solid rgba(99, 179, 237, 0.42);
+      border-radius: 26px;
+      padding: 28px;
+      box-shadow: 0 28px 55px -12px rgba(0, 0, 0, 0.8), 0 0 36px rgba(79, 70, 229, 0.28);
       transform-style: preserve-3d;
-      transition: transform 0.15s ease-out;
-      position: relative;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
     }
 
     .card-3d-badge {
       display: inline-block;
-      padding: 5px 12px;
+      padding: 6px 14px;
       border-radius: 999px;
-      background: rgba(6, 182, 212, 0.18);
-      color: #38bdf8;
-      font-size: 0.78rem;
-      font-weight: 700;
+      background: rgba(6, 182, 212, 0.2);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #67e8f9;
+      font-size: 0.8rem;
+      font-weight: 800;
       margin-bottom: 14px;
-      transform: translateZ(30px);
+      transform: translateZ(35px);
     }
 
     .card-3d h3 {
-      font-size: 1.35rem;
+      font-size: 1.38rem;
+      font-weight: 800;
       margin-bottom: 10px;
-      transform: translateZ(45px);
+      transform: translateZ(50px);
     }
 
     .card-3d p {
       color: var(--text-muted);
-      font-size: 0.9rem;
-      line-height: 1.5;
+      font-size: 0.92rem;
+      line-height: 1.6;
       margin-bottom: 18px;
-      transform: translateZ(25px);
+      transform: translateZ(28px);
     }
 
     .card-3d-stats {
       display: flex;
       justify-content: space-between;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      gap: 8px;
+      flex-wrap: wrap;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
       padding-top: 14px;
-      transform: translateZ(35px);
-      font-size: 0.82rem;
-      color: #cbd5e1;
+      transform: translateZ(40px);
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #e2e8f0;
     }
 
     /* Section Headings */
     .section-title {
-      font-size: 1.25rem;
+      font-size: 1.28rem;
+      font-weight: 800;
       margin-bottom: 16px;
+      color: #f8fafc;
       display: flex;
       align-items: center;
       gap: 10px;
     }
 
-    /* Class Selector Cards */
+    /* Class Selector 3D Cards */
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
       margin-bottom: 36px;
     }
 
     .select-card {
       background: var(--bg-card);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      border-radius: 18px;
-      padding: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 24px;
       cursor: pointer;
-      backdrop-filter: blur(12px);
-      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-      position: relative;
-      overflow: hidden;
+      backdrop-filter: blur(14px);
+      transform-style: preserve-3d;
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.35s ease;
     }
 
     .select-card:hover {
-      transform: translateY(-6px) scale(1.015);
-      border-color: rgba(56, 189, 248, 0.5);
-      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.45);
+      transform: translateY(-7px) rotateX(4deg) rotateY(-3deg) scale(1.02);
+      border-color: rgba(56, 189, 248, 0.55);
+      box-shadow: 0 20px 36px rgba(0, 0, 0, 0.5);
     }
 
     .select-card.active {
       border-color: #38bdf8;
-      background: linear-gradient(135deg, rgba(79, 70, 229, 0.32), rgba(6, 182, 212, 0.22));
-      box-shadow: 0 0 28px rgba(56, 189, 248, 0.28);
-      transform: translateY(-4px) scale(1.02);
+      background: linear-gradient(145deg, rgba(79, 70, 229, 0.38), rgba(6, 182, 212, 0.24));
+      box-shadow: 0 16px 34px rgba(56, 189, 248, 0.28);
+      transform: translateY(-5px) scale(1.025);
     }
 
     .select-card h3 {
-      font-size: 1.2rem;
+      font-size: 1.25rem;
+      font-weight: 800;
       margin-bottom: 6px;
+      transform: translateZ(20px);
     }
 
     .select-card p {
       color: var(--text-muted);
-      font-size: 0.88rem;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      transform: translateZ(12px);
     }
 
-    /* Subject & Lesson Pills */
+    /* Subject & Lesson 3D Pills */
     .pill-grid {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 32px;
+      margin-bottom: 34px;
     }
 
     .choice-pill {
       padding: 12px 20px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 15px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       color: var(--text-main);
       cursor: pointer;
-      font-weight: 600;
+      font-weight: 700;
       font-size: 0.95rem;
-      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+      transition: all 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: pillPop 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes pillPop {
+      from { opacity: 0; transform: translateY(10px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .choice-pill:hover {
-      transform: translateY(-3px);
-      background: rgba(255, 255, 255, 0.1);
+      transform: translateY(-4px) scale(1.03);
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(125, 211, 252, 0.45);
     }
 
     .choice-pill.active {
-      background: linear-gradient(90deg, #4f46e5, #06b6d4);
-      border-color: transparent;
-      box-shadow: 0 10px 22px rgba(79, 70, 229, 0.4);
-      transform: scale(1.04);
+      background: linear-gradient(135deg, #4f46e5, #06b6d4);
+      border-color: rgba(255, 255, 255, 0.4);
+      box-shadow: 0 12px 26px rgba(79, 70, 229, 0.45);
+      transform: translateY(-3px) scale(1.05);
     }
 
-    /* Lesson Study Panel */
+    /* Lesson Study Panel with 3D Entrance */
     .study-panel {
       background: var(--bg-card);
-      border: 1px solid var(--border-glow);
-      border-radius: 22px;
-      padding: 28px;
-      backdrop-filter: blur(16px);
-      animation: panelReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      border: 1px solid var(--border-3d);
+      border-radius: 24px;
+      padding: 30px;
+      backdrop-filter: blur(18px);
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55);
+      transform-style: preserve-3d;
+      animation: panel3dReveal 0.48s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    @keyframes panelReveal {
+    @keyframes panel3dReveal {
       from {
         opacity: 0;
-        transform: translateY(18px) scale(0.98);
+        transform: translateY(22px) rotateX(6deg) scale(0.97);
       }
       to {
         opacity: 1;
-        transform: translateY(0) scale(1);
+        transform: translateY(0) rotateX(0deg) scale(1);
       }
     }
 
     .lesson-header {
       margin-bottom: 22px;
       padding-bottom: 16px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     }
 
     .lesson-header small {
-      color: #38bdf8;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
+      color: #67e8f9;
+      font-weight: 800;
+      font-size: 0.9rem;
     }
 
     .lesson-header h2 {
       font-size: 1.55rem;
-      margin-top: 4px;
+      font-weight: 900;
+      margin-top: 6px;
+      line-height: 1.35;
     }
 
-    /* 3 Action Tabs */
     .tabs {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 12px;
       margin-bottom: 24px;
     }
 
     .tab-btn {
       flex: 1;
-      min-width: 190px;
-      padding: 13px 16px;
-      border-radius: 12px;
+      min-width: 210px;
+      padding: 14px 16px;
+      border-radius: 14px;
       border: 1px solid rgba(255, 255, 255, 0.12);
-      background: rgba(15, 23, 42, 0.7);
+      background: rgba(15, 23, 42, 0.78);
       color: var(--text-muted);
-      font-weight: 700;
-      font-size: 0.92rem;
+      font-weight: 800;
+      font-size: 0.94rem;
       cursor: pointer;
-      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: all 0.32s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .tab-btn:hover {
-      color: #fff;
-      border-color: rgba(56, 189, 248, 0.4);
+      color: #ffffff;
+      transform: translateY(-3px);
+      border-color: rgba(56, 189, 248, 0.45);
     }
 
     .tab-btn.active {
-      background: rgba(56, 189, 248, 0.16);
-      color: #38bdf8;
+      background: linear-gradient(135deg, rgba(79, 70, 229, 0.35), rgba(6, 182, 212, 0.25));
+      color: #ffffff;
       border-color: #38bdf8;
-      transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(6, 182, 212, 0.2);
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 10px 24px rgba(6, 182, 212, 0.25);
     }
 
-    /* Tab Content Area */
     .tab-content {
-      animation: fadeSlide 0.35s ease;
-      line-height: 1.75;
+      animation: tab3dSlide 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+      line-height: 1.85;
     }
 
-    @keyframes fadeSlide {
-      from { opacity: 0; transform: translateX(12px); }
-      to { opacity: 1; transform: translateX(0); }
+    @keyframes tab3dSlide {
+      from { opacity: 0; transform: translate3d(16px, 8px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
     }
 
     .summary-box {
-      background: rgba(15, 23, 42, 0.65);
+      background: rgba(15, 23, 42, 0.72);
       border-left: 4px solid #38bdf8;
-      padding: 18px 20px;
-      border-radius: 12px;
+      padding: 16px 20px;
+      border-radius: 14px;
       margin-bottom: 14px;
+      font-size: 1rem;
+      transition: transform 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .summary-box:hover {
+      transform: translateX(6px) scale(1.01);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.35);
     }
 
     .qa-card {
-      background: rgba(15, 23, 42, 0.75);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 14px;
-      padding: 18px;
+      background: rgba(15, 23, 42, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 16px;
+      padding: 18px 20px;
       margin-bottom: 16px;
-      transition: transform 0.25s ease;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
     }
 
     .qa-card:hover {
-      transform: translateX(4px);
-      border-color: rgba(129, 140, 248, 0.4);
+      transform: translateY(-3px) scale(1.01);
+      border-color: rgba(129, 140, 248, 0.5);
     }
 
     .qa-top {
@@ -396,45 +467,49 @@
       align-items: flex-start;
       gap: 12px;
       margin-bottom: 10px;
+      flex-wrap: wrap;
     }
 
     .qa-q {
-      font-weight: 700;
-      color: #e2e8f0;
-      font-size: 1.02rem;
+      font-weight: 800;
+      color: #f8fafc;
+      font-size: 1.03rem;
+      flex: 1;
     }
 
     .copy-btn {
-      background: rgba(79, 70, 229, 0.25);
-      border: 1px solid rgba(129, 140, 248, 0.4);
-      color: #c7d2fe;
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-size: 0.78rem;
+      background: linear-gradient(135deg, rgba(79, 70, 229, 0.35), rgba(6, 182, 212, 0.25));
+      border: 1px solid rgba(129, 140, 248, 0.45);
+      color: #e0e7ff;
+      padding: 7px 13px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
       cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.2s ease;
+      transition: all 0.22s ease;
     }
 
     .copy-btn:hover {
       background: #4f46e5;
-      color: #fff;
+      color: #ffffff;
+      transform: scale(1.05);
     }
 
     .qa-a {
       color: #cbd5e1;
-      font-size: 0.95rem;
+      font-size: 0.98rem;
+      line-height: 1.8;
     }
 
     .pyq-badge {
       display: inline-block;
-      background: rgba(244, 63, 94, 0.2);
+      background: rgba(244, 63, 94, 0.22);
       color: #fda4af;
-      border: 1px solid rgba(244, 63, 94, 0.4);
-      padding: 3px 10px;
+      border: 1px solid rgba(244, 63, 94, 0.45);
+      padding: 4px 12px;
       border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 700;
+      font-size: 0.8rem;
+      font-weight: 800;
       margin-bottom: 8px;
     }
   </style>
@@ -442,206 +517,456 @@
 <body>
   <div class="orb orb-1"></div>
   <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
 
   <header>
-    <div class="logo" onclick="resetHome()">UP BOARD 3D HUB</div>
-    <button class="nav-pill" onclick="scrollToStudy()">Padhai Shuru Karein ↓</button>
+    <div class="top-brand-box" onclick="resetHome()">
+      <div class="brand-highlight">GSP LEARNING HUB</div>
+      <div class="brand-sub-tag">यूपी बोर्ड कक्षा 10 व 12 • 3D स्मार्ट अध्ययन मंच</div>
+    </div>
+    <button class="nav-pill" onclick="scrollToStudy()">अध्ययन शुरू करें ↓</button>
   </header>
 
   <main class="container">
-    <!-- 3D Hero Section -->
     <section class="hero-wrapper">
-      <div class="hero-text">
-        <h1>UP Board Class 10th & 12th <span>Smart 3D Study</span></h1>
-        <p>
-          Har subject aur har chapter ko aasan bhasha mein samjhein, copy mein likhne layak Important Q&A yaad karein, aur Last 5 Years PYQs ek hi click mein taiyaar karein.
+      <div>
+        <h1 class="hero-banner-title">GSP LEARNING HUB</h1>
+        <p class="hero-main-desc">
+          पढ़ाई होगी आसान GSP learning hub के द्वारा — यहाँ हर पाठ आसान भाषा में, कॉपी में लिखने व याद करने योग्य प्रश्न-उत्तर, और पिछले 5 वर्षों के बोर्ड प्रश्न (PYQs) एक ही जगह मिलते हैं।
+        </p>
+        <p class="hero-extra-desc">
+          चाहे आप कक्षा 10 के छात्र हों या कक्षा 12 के, हर विषय और हर अध्याय को क्रमवार समझें, मुख्य उत्तर कॉपी में नोट करें, और परीक्षा पैटर्न के अनुसार अपनी तैयारी को मजबूत बनाएं।
         </p>
       </div>
 
       <div class="stage-3d">
         <div class="card-3d" id="hero3dCard">
-          <span class="card-3d-badge">UP BOARD SPECIAL</span>
-          <h3>All-In-One Chapter Kit</h3>
+          <span class="card-3d-badge">यूपी बोर्ड विशेष</span>
+          <h3>3D इंटरैक्टिव पाठशाला</h3>
           <p>
-            Cursor ghumayein ya card ko touch karein — 3D interactive preview ke saath har lesson ab aur bhi aasan.
+            कार्ड पर कर्सर या उंगली घुमाकर 3D प्रभाव देखें और किसी भी विषय या पाठ को चुनते ही स्मूथ एनीमेशन के साथ पढ़ाई करें।
           </p>
           <div class="card-3d-stats">
-            <span>📖 Easy Path</span>
-            <span>✍️ Copy Q&A</span>
-            <span>🔥 5-Yr PYQs</span>
+            <span>📖 आसान पाठ</span>
+            <span>✍️ कॉपी प्रश्न-उत्तर</span>
+            <span>🔥 5 साल PYQs</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Step 1: Select Class -->
     <div id="studyZone">
-      <h2 class="section-title">1. Apni Class Chunein</h2>
+      <h2 class="section-title">1. अपनी कक्षा चुनें</h2>
       <div class="grid-2" id="classContainer"></div>
 
-      <!-- Step 2: Select Subject -->
-      <h2 class="section-title">2. Subject Select Karein</h2>
+      <h2 class="section-title">2. विषय चुनें</h2>
       <div class="pill-grid" id="subjectContainer"></div>
 
-      <!-- Step 3: Select Lesson -->
-      <h2 class="section-title">3. Lesson (Path) Select Karein</h2>
+      <h2 class="section-title">3. पाठ (Lesson) चुनें</h2>
       <div class="pill-grid" id="lessonContainer"></div>
 
-      <!-- Step 4: Lesson Content Box -->
       <div class="study-panel" id="studyPanel"></div>
     </div>
   </main>
 
   <script>
-    // ==========================================
-    // YAHAN APNA UP BOARD DATA ADD YA EDIT KAREIN
-    // ==========================================
     const syllabusData = {
-      "Class 10th": {
-        subtitle: "High School — Hindi, English, Maths, Science, SST",
+      "कक्षा 10": {
+        subtitle: "हाईस्कूल — हिंदी, अंग्रेज़ी, गणित, विज्ञान, सामाजिक विज्ञान, कला",
         subjects: {
-          "Science (Vigyan)": [
+          "हिंदी": [
             {
-              title: "Chapter 1: Rasayanik Abhikriyaein evam Samikaran",
+              title: "पाठ 1: मित्रता — आचार्य रामचंद्र शुक्ल",
               easySummary: [
-                "Jab do ya do se adhik padarth milkar naye gunon wale padarth banate hain, use Rasayanik Abhikriya (Chemical Reaction) kehte hain.",
-                "Samikaran Santulan (Balancing): Abhikarak (Reactants) aur Utpad (Products) ke dono taraf har tatva ke parmanuon ki sankhya barabar honi chahiye.",
-                "Mukhya Prakar: Sanyojan (Combination), Viyojan (Decomposition), Visthapan (Displacement), aur Upchayan-Apchayan (Redox)."
+                "आचार्य रामचंद्र शुक्ल बताते हैं कि युवावस्था में मित्रों का चुनाव जीवन की दिशा और सफलता तय करता है।",
+                "सच्चा मित्र वही होता है जो हमें बुरे मार्ग से बचाए, उत्साह बढ़ाए और कठिन समय में सही सलाह दे।"
               ],
               importantQA: [
                 {
-                  q: "Prashn 1: Vayu mein jalane se pehle magnesium ribbon ko saaf kyon kiya jata hai?",
-                  a: "Uttar: Magnesium ribbon ke upar nami aur oxygen ke karan Magnesium Oxide ki parat jam jati hai. Is parat ko hatane ke liye regmal se saaf kiya jata hai taaki woh aasani se jal sake."
+                  q: "प्रश्न 1: कुसंग का ज्वर सबसे भयानक क्यों होता है?",
+                  a: "उत्तर: कुसंग का ज्वर केवल नीति और सद्बुद्धि का ही नाश नहीं करता, बल्कि बुद्धि का भी क्षय करता है और मनुष्य को पतन के गड्ढे में गिरा देता है।"
                 },
                 {
-                  q: "Prashn 2: Ushmashepi (Exothermic) aur Ushmasoshi (Endothermic) abhikriya mein kya antar hai?",
-                  a: "Uttar: Jin abhikriyaon mein utpad ke saath ushma (heat) nikalti hai unhe Ushmashepi kehte hain (jaise shwasan). Jin abhikriyaon mein ushma avshoshit hoti hai unhe Ushmasoshi kehte hain."
+                  q: "प्रश्न 2: सच्चे मित्र की क्या विशेषताएँ बताई गई हैं?",
+                  a: "उत्तर: सच्चा मित्र उत्तम वैद्य की तरह होता है जो दोषों को परखकर दूर करता है और जीवन में आगे बढ़ने की प्रेरणा देता है।"
                 }
               ],
               pyqs: [
                 {
-                  year: "UP Board 2024, 2022",
-                  q: "Redox abhikriya kise kehte hain? Ek udaharan dekar samjhaiye.",
-                  a: "Hint: Jis abhikriya mein ek padarth ka upchayan (oxidation) aur doosre ka apchayan (reduction) ek saath hota hai. Udaharan: CuO + H2 → Cu + H2O."
-                },
-                {
-                  year: "UP Board 2025, 2023",
-                  q: "Vikritgandhita (Rancidity) kya hai? Isse bachav ke do upay likhiye.",
-                  a: "Hint: Tel aur vasa yukt khadya padarthon ka upchayit hokar swad aur gandh badalna. Bachav: Vayurodhi dibbon mein rakhna aur chips ke packet mein Nitrogen gas bharna."
+                  year: "यूपी बोर्ड 2025, 2024, 2022",
+                  q: "आचार्य रामचंद्र शुक्ल का जीवन परिचय देते हुए उनकी किन्हीं दो रचनाओं के नाम लिखिए।",
+                  a: "संकेत: जन्म 1884 (बस्ती के अगोना में)। प्रमुख रचनाएँ: चिंतामणि, हिंदी साहित्य का इतिहास।"
                 }
               ]
             },
             {
-              title: "Chapter 2: Amla, Ksharak evam Lavan",
+              title: "पाठ 2: ममता — जयशंकर प्रसाद",
               easySummary: [
-                "Amla (Acid): Swad mein khatte hote hain aur neele litmus paper ko laal kar dete hain (jaise HCl, H2SO4).",
-                "Ksharak (Base): Swad mein kadve hote hain aur laal litmus ko neela kar dete hain (jaise NaOH).",
-                "pH Scale: 0 se 14 tak hota hai. 7 se kam Amliya, 7 Udasin (Shuddh Jal), aur 7 se adhik Kshariya."
+                "यह कहानी रोहतास दुर्ग के मंत्री की बेटी ममता के त्याग, करुणा और कर्तव्यनिष्ठा को दर्शाती है।",
+                "अंत में ममता एक अज्ञात पथिक को भी आश्रय देकर मानवीय धर्म का सर्वोच्च उदाहरण प्रस्तुत करती है।"
               ],
               importantQA: [
                 {
-                  q: "Prashn 1: Plaster of Paris (POP) ko ardrarodhi bartan mein kyon rakha jata hai?",
-                  a: "Uttar: Nami ke sampark mein aane par Plaster of Paris jal se abhikriya karke kathor padarth Gypsum bana leta hai, jisse iske gun nasht ho jate hain."
+                  q: "प्रश्न 1: ममता अपने जीवन के अंतिम समय में किस बात से चिंतित थी?",
+                  a: "उत्तर: ममता को इस बात की चिंता थी कि अपने जीवनकाल में वह किसी बेसहारा व्यक्ति को आश्रय नहीं दे सकी।"
                 }
               ],
               pyqs: [
                 {
-                  year: "UP Board 2025, 2023, 2021",
-                  q: "Baking Soda (Khane ka soda) banane ki vidhi tatha do upyog likhiye.",
-                  a: "Hint: NaCl + H2O + CO2 + NH3 → NH4Cl + NaHCO3. Upyog: Bakery mein aur Antacid ke roop mein."
+                  year: "यूपी बोर्ड 2025, 2023",
+                  q: "जयशंकर प्रसाद की दो प्रसिद्ध कृतियों के नाम लिखिए।",
+                  a: "संकेत: कामायनी, आकाशदीप।"
                 }
               ]
             }
           ],
-          "Hindi (Gadya & Padya)": [
+          "अंग्रेज़ी": [
             {
-              title: "Chapter 1: Mitrata (Acharya Ramchandra Shukla)",
+              title: "पाठ 1: ए लेटर टू गॉड (A Letter to God)",
               easySummary: [
-                "Acharya Shukla ji ne bataya hai ki yuva avastha mein sahi mitra ka chunav jeevan ki safalta aur asafalta tay karta hai.",
-                "Saccha mitra wahi hai jo humein buraiyon se bachaye, utsah badhaye aur har kathin samay mein sahi marg dikhaye."
+                "लेंचो एक मेहनती किसान है जिसकी फसल ओलावृष्टि से पूरी तरह नष्ट हो जाती है।",
+                "उसे ईश्वर पर अटूट विश्वास है, इसलिए वह ईश्वर को एक पत्र लिखकर 100 पेसो की सहायता माँगता है।"
               ],
               importantQA: [
                 {
-                  q: "Prashn 1: Kushang ka jwar sabse bhayanak kyon hota hai?",
-                  a: "Uttar: Kushang (buri sangat) ka jwar keval neeti aur sadvritti ka hi naash nahi karta, balki buddhi ka bhi kshay karta hai aur manushya ko patan ke gaddhe mein gira deta hai."
+                  q: "प्रश्न 1: लेंचो ने ईश्वर को पत्र क्यों लिखा?",
+                  a: "उत्तर: ओलावृष्टि से फसल बर्बाद होने के बाद परिवार का पालन करने और अगली फसल बोने के लिए लेंचो ने ईश्वर से सहायता माँगने हेतु पत्र लिखा।"
                 }
               ],
               pyqs: [
                 {
-                  year: "UP Board 2025, 2024, 2022",
-                  q: "Acharya Ramchandra Shukla ka jeevan parichay dete hue unki do pramukh rachnaon ke naam likhiye.",
-                  a: "Hint: Janm 1884 Basti (Agona). Rachnayein: Chintamani, Hindi Sahitya ka Itihas."
+                  year: "यूपी बोर्ड 2025, 2024, 2022",
+                  q: "लेंचो ने डाकघर के कर्मचारियों को 'बईमानों का समूह' (bunch of crooks) क्यों कहा?",
+                  a: "संकेत: क्योंकि उसे केवल 70 पेसो मिले थे और उसे लगा कि बाकी 30 पेसो डाकघर वालों ने निकाल लिए हैं।"
+                }
+              ]
+            },
+            {
+              title: "पाठ 2: नेल्सन मंडेला — लॉन्ग वॉक टू फ्रीडम",
+              easySummary: [
+                "यह पाठ दक्षिण अफ्रीका में रंगभेद (Apartheid) के विरुद्ध लंबे संघर्ष और स्वतंत्रता की जीत की कहानी है।",
+                "नेल्सन मंडेला ने समानता, न्याय और स्वतंत्रता के लिए अपना पूरा जीवन समर्पित किया।"
+              ],
+              importantQA: [
+                {
+                  q: "प्रश्न 1: मंडेला के अनुसार सच्ची स्वतंत्रता क्या है?",
+                  a: "उत्तर: मंडेला के अनुसार सच्ची स्वतंत्रता केवल अपनी ही नहीं, बल्कि दूसरों की स्वतंत्रता का सम्मान करना और उन्हें अधिकार दिलाना है।"
+                }
+              ],
+              pyqs: [
+                {
+                  year: "यूपी बोर्ड 2024, 2023",
+                  q: "रंगभेद नीति का दक्षिण अफ्रीका के समाज पर क्या प्रभाव पड़ा?",
+                  a: "संकेत: इससे समाज में गहरा विभाजन और अश्वेत नागरिकों पर अत्याचार बढ़ा।"
                 }
               ]
             }
           ],
-          "Mathematics (Ganit)": [
+          "गणित": [
             {
-              title: "Chapter 1: Vastavik Sankhyayein (Real Numbers)",
+              title: "पाठ 1: वास्तविक संख्याएँ (Real Numbers)",
               easySummary: [
-                "Ankganit ki Aadharbhoot Pramey: Har bhajya sankhya ko abhajya sankhyaon ke gunanfal ke roop mein likha ja sakta hai.",
-                "Formula: Do sankhyaon ke liye HCF(a, b) × LCM(a, b) = a × b."
+                "अंकगणित की आधारभूत प्रमेय के अनुसार प्रत्येक भाज्य संख्या को अभाज्य संख्याओं के गुणनफल के रूप में अद्वितीय ढंग से लिखा जा सकता है।",
+                "किन्हीं दो धनात्मक पूर्णांकों a और b के लिए: HCF(a, b) × LCM(a, b) = a × b।"
               ],
               importantQA: [
                 {
-                  q: "Prashn 1: Siddh kijiye ki √5 ek aparimey (irrational) sankhya hai.",
-                  a: "Uttar: Virodhabhas vidhi se maana √5 = p/q (jahan p aur q sah-abhajya hain). Dono taraf varg karne par 5q² = p², isse siddh hota hai ki p aur q dono 5 se vibhajya hain, jo hamari kalpana ke vipreet hai."
+                  q: "प्रश्न 1: सिद्ध कीजिए कि √5 एक अपरिमेय संख्या है।",
+                  a: "उत्तर: विरोधाभास विधि से मान लीजिए √5 = p/q (जहाँ p व q सह-अभाज्य पूर्णांक हैं, q ≠ 0)। वर्ग करने पर 5q² = p², जिससे स्पष्ट होता है कि 5 से p और q दोनों विभाज्य हैं, जो हमारी कल्पना के विरुद्ध है। अतः √5 अपरिमेय है।"
                 }
               ],
               pyqs: [
                 {
-                  year: "UP Board 2026, 2024, 2023",
-                  q: "Yadi HCF(306, 657) = 9 hai, toh LCM(306, 657) gyat kijiye.",
-                  a: "Hint: LCM = (306 × 657) / 9 = 22338."
+                  year: "यूपी बोर्ड 2026, 2024, 2023",
+                  q: "यदि HCF(306, 657) = 9 है, तो LCM(306, 657) ज्ञात कीजिए।",
+                  a: "संकेत: LCM = (306 × 657) / 9 = 22338।"
+                }
+              ]
+            },
+            {
+              title: "पाठ 2: द्विघात समीकरण (Quadratic Equations)",
+              easySummary: [
+                "ax² + bx + c = 0 (जहाँ a ≠ 0) के रूप के समीकरण को द्विघात समीकरण कहते हैं।",
+                "विविक्तकर D = b² - 4ac मूलों की प्रकृति बताता है: D > 0 पर भिन्न वास्तविक मूल, D = 0 पर समान वास्तविक मूल, और D < 0 पर कोई वास्तविक मूल नहीं।"
+              ],
+              importantQA: [
+                {
+                  q: "प्रश्न 1: द्विघात सूत्र लिखिए।",
+                  a: "उत्तर: द्विघात समीकरण ax² + bx + c = 0 के मूल x = [-b ± √(b² - 4ac)] / (2a) द्वारा दिए जाते हैं।"
+                }
+              ],
+              pyqs: [
+                {
+                  year: "यूपी बोर्ड 2025, 2024, 2022",
+                  q: "द्विघात समीकरण 2x² - 4x + 3 = 0 का विविक्तकर ज्ञात कीजिए और मूलों की प्रकृति बताइए।",
+                  a: "संकेत: D = (-4)² - 4(2)(3) = 16 - 24 = -8 < 0, अतः कोई वास्तविक मूल नहीं है।"
+                }
+              ]
+            }
+          ],
+          "विज्ञान": [
+            {
+              title: "पाठ 1: रासायनिक अभिक्रियाएँ एवं समीकरण",
+              easySummary: [
+                "जब एक या अधिक पदार्थ मिलकर नए गुणों वाले पदार्थ बनाते हैं, तो उसे रासायनिक अभिक्रिया कहते हैं।",
+                "संतुलित रासायनिक समीकरण में अभिकारकों और उत्पादों के प्रत्येक तत्व के परमाणुओं की संख्या समान होती है।"
+              ],
+              importantQA: [
+                {
+                  q: "प्रश्न 1: वायु में जलाने से पहले मैग्नीशियम रिबन को साफ क्यों किया जाता है?",
+                  a: "उत्तर: मैग्नीशियम रिबन की सतह पर नमी व ऑक्सीजन के कारण मैग्नीशियम ऑक्साइड की परत जम जाती है। इसे रेगमाल से साफ करने पर वह आसानी से जलता है।"
+                },
+                {
+                  q: "प्रश्न 2: ऊष्माक्षेपी और ऊष्माशोषी अभिक्रिया में अंतर लिखिए।",
+                  a: "उत्तर: जिन अभिक्रियाओं में उत्पाद के साथ ऊष्मा निकलती है उन्हें ऊष्माक्षेपी कहते हैं (जैसे श्वसन), और जिनमें ऊष्मा अवशोषित होती है उन्हें ऊष्माशोषी कहते हैं।"
+                }
+              ],
+              pyqs: [
+                {
+                  year: "यूपी बोर्ड 2025, 2024, 2022",
+                  q: "संक्षारण और विकृतगंधिता क्या है? बचाव के उपाय लिखिए।",
+                  a: "संकेत: धातुओं का नमी/वायु से क्षय संक्षारण है; वसायुक्त खाद्य का खराब होना विकृतगंधिता है। बचाव: पेंट करना, वायुरोधी डिब्बे व नाइट्रोजन गैस का उपयोग।"
+                }
+              ]
+            },
+            {
+              title: "पाठ 2: अम्ल, क्षारक एवं लवण",
+              easySummary: [
+                "अम्ल स्वाद में खट्टे होते हैं और नीले लिटमस को लाल करते हैं; क्षारक स्वाद में कड़वे होते हैं और लाल लिटमस को नीला करते हैं।",
+                "pH मान 7 से कम अम्लीय, 7 उदासीन तथा 7 से अधिक क्षारीय विलयन को दर्शाता है।"
+              ],
+              importantQA: [
+                {
+                  q: "प्रश्न 1: प्लास्टर ऑफ पेरिस को आर्द्ररोधी बर्तन में क्यों रखा जाता है?",
+                  a: "उत्तर: नमी के संपर्क में आने पर प्लास्टर ऑफ पेरिस जल से क्रिया करके कठोर जिप्सम बना लेता है, जिससे इसका उपयोग समाप्त हो जाता है।"
+                }
+              ],
+              pyqs: [
+                {
+                  year: "यूपी बोर्ड 2025, 2023, 2021",
+                  q: "बेकिंग सोडा बनाने की रासायनिक विधि तथा दो उपयोग लिखिए।",
+                  a: "संकेत: NaCl + H₂O + CO₂ + NH₃ → NH₄Cl + NaHCO₃। उपयोग: बेकरी उत्पाद व अम्लता दूर करने में।"
+                }
+              ]
+            }
+          ],
+          "सामाजिक विज्ञान": [
+            {
+              title: "पाठ 1: यूरोप में राष्ट्रवाद का उदय",
+              easySummary: [
+                "19वीं सदी में यूरोप में राष्ट्र-राज्यों के उदय के साथ साझा संस्कृति, भाषा और स्वतंत्रता की भावना मजबूत हुई।",
+                "इटली और जर्मनी के एकीकरण ने यूरोप के राजनीतिक मानचित्र को बदल दिया।"
+              ],
+              importantQA: [
+                {
+                  q: "प्रश्न 1: राष्ट्रवाद से आप क्या समझते हैं?",
+                  a: "उत्तर: राष्ट्रवाद वह भावना है जिसके द्वारा किसी देश के नागरिक अपनी मातृभूमि, संस्कृति और स्वतंत्रता के प्रति एकता व प्रेम प्रकट करते हैं।"
+                }
+              ],
+              pyqs: [
+                {
+                  year: "यूपी बोर्ड 2025, 2024, 2023",
+                  q: "जर्मनी के एकीकरण में बिस्मार्क की भूमिका का वर्णन कीजिए।",
+                  a: "संकेत: 'रक्त और लौह' की नीति तथा तीन युद्धों के माध्यम से जर्मनी का एकीकरण पूर्ण हुआ।"
+                }
+              ]
+            },
+            {
+              title: "पाठ 2: संसाधन एवं विकास",
+              easySummary: [
+                "पर्यावरण में उपलब्ध प्रत्येक वस्तु जो हमारी आवश्यकताओं को पूरा कर सकती है और जिसे बनाने के लिए प्रौद्योगिकी उपलब्ध है, संसाधन कहलाती है।",
+                "सतत पोषणीय विकास का अर्थ है कि विकास पर्यावरण को नुकसान पहुँचाए बिना हो तथा भविष्य की पीढ़ियों की जरूरतें भी सुरक्षित रहें।"
+              ],
+              importantQA: [
+                {
+                  q: "प्रश्न 1: मृदा अपरदन को रोकने के दो उपाय लिखिए।",
+                  a: "उत्तर: वृक्षारोपण करना तथा ढालदार भूमि पर समोच्च जुताई और सीढ़ीदार खेती करना।"
+                }
+              ],
+              pyqs: [
+                {
+                  year: "यूपी बोर्ड 2025, 2024, 2022",
+                  q: "जलोढ़ मृदा की दो प्रमुख विशेषताएँ लिखिए।",
+                  a: "संकेत: यह अत्यंत उपजाऊ होती है तथा उत्तरी मैदानों में विस्तृत रूप से पाई जाती है।"
+                }
+              ]
+            }
+          ],
+          "कला": [
+            {
+              title: "पाठ 1: आलेखन कला — सिद्धांत एवं रंग संयोजन",
+              easySummary: [
+                "आलेखन किसी निश्चित आकार (त्रिभुज, वर्ग, वृत्त या आयत) में प्राकृतिक, ज्यामितीय या अलंकारिक रूपों का संतुलित संयोजन है।",
+                "प्राथमिक रंग (लाल, पीला, नीला) और द्वितीयक रंगों का सही संतुलन चित्र को आकर्षक बनाता है।"
+              ],
+              importantQA: [
+                {
+                  q: "प्रश्न 1: प्राथमिक रंग कौन-कौन से हैं?",
+                  a: "उत्तर: लाल, पीला और नीला प्राथमिक रंग कहलाते हैं क्योंकि इन्हें किसी अन्य रंग को मिलाकर नहीं बनाया जा सकता।"
+                }
+              ],
+              pyqs: [
+                {
+                  year: "यूपी बोर्ड 2025, 2024, 2023",
+                  q: "आलेखन में संतुलन और लय का क्या महत्व है?",
+                  a: "संकेत: संतुलन से आकृति स्थिर व सुंदर दिखती है और लय से आँखों का प्रवाह सहज बना रहता है।"
+                }
+              ]
+            },
+            {
+              title: "पाठ 2: स्मृति चित्रण — दैनिक जीवन के दृश्य",
+              easySummary: [
+                "स्मृति चित्रण में बिना सामने देखे केवल अवलोकन और याददाश्त के आधार पर वस्तुओं या दृश्यों का रेखाचित्र व छाया-प्रकाश दिखाया जाता है।",
+                "अनुपात, बाहरी रूपरेखा और पेंसिल शेडिंग की स्वच्छता अच्छे अंक दिलाती है।"
+              ],
+              importantQA: [
+                {
+                  q: "प्रश्न 1: स्मृति चित्रण बनाते समय किन बातों का ध्यान रखना चाहिए?",
+                  a: "उत्तर: वस्तु का सही अनुपात, हल्की प्रारंभिक रेखाएँ, स्पष्ट बाहरी रूपरेखा और प्रकाश-छाया (Light & Shade) का संतुलन।"
+                }
+              ],
+              pyqs: [
+                {
+                  year: "यूपी बोर्ड 2024, 2023, 2022",
+                  q: "पेंसिल शेडिंग में प्रकाश और छाया दिखाने का उद्देश्य क्या है?",
+                  a: "संकेत: इससे चित्र में गहराई (Depth) और त्रिविमीय (3D) ठोस रूप दिखाई देता है।"
                 }
               ]
             }
           ]
         }
       },
-      "Class 12th": {
-        subtitle: "Intermediate — Physics, Chemistry, Maths, Biology, Hindi",
+          "कक्षा 12": {
+        subtitle: "इंटरमीडिएट — हिंदी, अंग्रेज़ी, गणित, भौतिक विज्ञान, रसायन विज्ञान, जीव विज्ञान",
         subjects: {
-          "Physics (Bhautik Vigyan)": [
+          "हिंदी": [
             {
-              title: "Chapter 1: Vaidyut Avesh tatha Kshetra",
+              title: "पाठ 1: राष्ट्र का स्वरूप — वासुदेवशरण अग्रवाल",
               easySummary: [
-                "Coulomb ka Niyam: Do sthir bindu aveshon ke beech lagne wala akarshan ya pratikarshan bal unke parimanon ke gunanfal ke anukramanupati aur beech ki doori ke varg ke vyutkramanupati hota hai.",
-                "Gauss ki Pramey: Kisi band prishth se guzarne wala kul vaidyut flux uske andar upasthit kul avesh ka 1/ε₀ guna hota hai."
+                "लेखक ने राष्ट्र के तीन मुख्य अंग बताए हैं: भूमि, भूमि पर बसने वाला जन और जन की संस्कृति।",
+                "जब तक भूमि, जन और संस्कृति का समन्वय बना रहता है, तब तक राष्ट्र जीवंत और समृद्ध रहता है।"
               ],
               importantQA: [
                 {
-                  q: "Prashn 1: Vaidyut Dwidhruv Aghurn (Electric Dipole Moment) ki paribhasha aur matrak likhiye.",
-                  a: "Uttar: Kisi ek avesh ke pariman tatha dono aveshon ke beech ki alp doori (2l) ke gunanfal ko vaidyut dwidhruv aghurn (p = q × 2l) kehte hain. Iska SI matrak Coulomb-meter (C·m) hai."
+                  q: "प्रश्न 1: राष्ट्र के तीन प्रमुख अंग कौन-कौन से हैं?",
+                  a: "उत्तर: भूमि, उस पर निवास करने वाला जन और दोनों के समन्वय से विकसित संस्कृति—ये राष्ट्र के तीन मुख्य अंग हैं।"
                 }
               ],
               pyqs: [
                 {
-                  year: "UP Board 2025, 2024, 2022",
-                  q: "Gauss ki pramey likhiye tatha iski sahayata se anant lambai ke ek saman aaveshit seedhe taar ke nikat vaidyut kshetra ki teevrata ka sutra prapt kijiye.",
-                  a: "Hint: Φ = q / ε₀; E = λ / (2πε₀r)."
+                  year: "यूपी बोर्ड 2025, 2024, 2022",
+                  q: "वासुदेवशरण अग्रवाल की साहित्यिक सेवाओं और दो कृतियों का उल्लेख कीजिए।",
+                  a: "संकेत: पुरातत्व एवं संस्कृति के विद्वान; कृतियाँ: पृथ्वीपुत्र, कल्पलता।"
                 }
               ]
             }
           ],
-          "Chemistry (Rasayan Vigyan)": [
+          "अंग्रेज़ी": [
             {
-              title: "Chapter 1: Vilayan (Solutions)",
+              title: "पाठ 1: द लास्ट लेसन (The Last Lesson)",
               easySummary: [
-                "Molarity (M): 1 litre vilayan mein ghule hue viley ke molon ki sankhya.",
-                "Raoult ka Niyam: Vashpsheel dravon ke vilayan mein pratyek avayav ka aanshik vashp daab uske mol ansh ke samanupati hota hai."
+                "फ्रांस-प्रशिया युद्ध के बाद अल्सास और लॉरेन के स्कूलों में फ्रेंच के स्थान पर जर्मन भाषा पढ़ाने का आदेश आता है।",
+                "फ्रांज को अपनी मातृभाषा फ्रेंच के महत्व का एहसास तब होता है जब यह उसका अंतिम पाठ होता है।"
               ],
               importantQA: [
                 {
-                                  q: "Prashn 1: Parasarani Daab (Osmotic Pressure) kise kehte hain?",
-                  a: "Uttar: Ardhpargamya jhilli (SPM) se hokar vilayak ke anuon ka vilayan mein pravah rokne ke liye vilayan par lagaya gaya atirikt daab parasarani daab kehlata hai (π = CRT)."
+                  q: "प्रश्न 1: एम. हैमेल ने मातृभाषा को क्यों महत्वपूर्ण बताया?",
+                  a: "उत्तर: उन्होंने कहा कि जब कोई जनता गुलाम होती है, तब तक उसकी भाषा उसके पास जेल की चाबी के समान होती है जो उसे जोड़े रखती है।"
                 }
               ],
               pyqs: [
                 {
-                  year: "UP Board 2025, 2023",
-                  q: "Henry ka niyam likhiye tatha iske do mahatvapurna anupryog batayein.",
-                  a: "Hint: Sthir taap par kisi gas ki drav mein vileyta gas ke daab ke samanupati hoti hai. Anupryog: Soda water bottles aur gahre samudra mein gotakhoron ke shwasan mein."
+                  year: "यूपी बोर्ड 2025, 2024, 2023",
+                  q: "अंतिम पाठ के दिन स्कूल में माहौल सामान्य दिनों से अलग क्यों था?",
+                  a: "संकेत: क्योंकि वह एम. हैमेल का अंतिम दिन था और गाँव के बुजुर्ग भी सम्मान देने आए थे।"
+                }
+              ]
+            }
+          ],
+          "गणित": [
+            {
+              title: "पाठ 1: संबंध एवं फलन (Relations and Functions)",
+              easySummary: [
+                "समुच्चय A पर परिभाषित संबंध R स्वतुल्य (Reflexive), सममित (Symmetric) और संक्रामक (Transitive) होने पर तुल्यता संबंध कहलाता है।",
+                "फलन f: A → B एकैकी (One-One) और आच्छादक (Onto) होने पर व्युत्क्रमणीय (Invertible) हो सकता है।"
+              ],
+              importantQA: [
+                {
+                  q: "प्रश्न 1: तुल्यता संबंध की परिभाषा लिखिए।",
+                  a: "उत्तर: किसी समुच्चय पर परिभाषित ऐसा संबंध जो स्वतुल्य, सममित तथा संक्रामक तीनों गुणों को संतुष्ट करता है, तुल्यता संबंध कहलाता है।"
+                }
+              ],
+              pyqs: [
+                {
+                  year: "यूपी बोर्ड 2025, 2024, 2022",
+                  q: "सिद्ध कीजिए कि समुच्चय {1, 2, 3} में R = {(1,1), (2,2), (3,3), (1,2), (2,1)} स्वतुल्य तथा सममित है, परंतु संक्रामक नहीं है।",
+                  a: "संकेत: (1,2) ∈ R और (2,1) ∈ R हैं, परंतु (1,1) के साथ (2,3) आदि की स्थिति जाँचें; यहाँ (1,2) व (2,1) से (1,1) व (2,2) हैं, किंतु अन्य युग्मों की शर्तें जाँचकर निष्कर्ष लिखें।"
+                }
+              ]
+            }
+          ],
+          "भौतिक विज्ञान": [
+            {
+              title: "पाठ 1: वैद्युत आवेश तथा क्षेत्र",
+              easySummary: [
+                "कूलॉम के नियम के अनुसार दो स्थिर बिंदु आवेशों के बीच लगने वाला बल आवेशों के गुणनफल के अनुक्रमानुपाती तथा बीच की दूरी के वर्ग के व्युत्क्रमानुपाती होता है।",
+                "गॉस प्रमेय के अनुसार किसी बंद पृष्ठ से गुजरने वाला कुल वैद्युत फ्लक्स उसके भीतर परिबद्ध कुल आवेश का 1/ε₀ गुना होता है।"
+              ],
+              importantQA: [
+                {
+                  q: "प्रश्न 1: वैद्युत द्विध्रुव आघूर्ण की परिभाषा एवं SI मात्रक लिखिए।",
+                  a: "उत्तर: किसी एक आवेश के परिमाण तथा दोनों आवेशों के बीच की अल्प दूरी (2l) के गुणनफल को वैद्युत द्विध्रुव आघूर्ण (p = q × 2l) कहते हैं। इसका SI मात्रक कूलॉम-मीटर (C·m) है।"
+                }
+              ],
+              pyqs: [
+                {
+                  year: "यूपी बोर्ड 2025, 2024, 2022",
+                  q: "गॉस का नियम लिखिए तथा एकसमान आवेशित अनंत लंबाई के सीधे तार के निकट वैद्युत क्षेत्र की तीव्रता का सूत्र स्थापित कीजिए।",
+                  a: "संकेत: Φ = q / ε₀; अनंत तार के लिए E = λ / (2πε₀r)।"
+                }
+              ]
+            }
+          ],
+          "रसायन विज्ञान": [
+            {
+              title: "पाठ 1: विलयन (Solutions)",
+              easySummary: [
+                "मोलरता (M): एक लीटर विलयन में घुले विलेय के मोलों की संख्या को विलयन की मोलरता कहते हैं।",
+                "राउल्ट के नियम के अनुसार वाष्पशील द्रवों के विलयन में प्रत्येक अवयव का आंशिक वाष्प दाब उसके मोल अंश के समानुपाती होता है।"
+              ],
+              importantQA: [
+                {
+                  q: "प्रश्न 1: परासरण दाब किसे कहते हैं?",
+                  a: "उत्तर: अर्धपारगम्य झिल्ली से होकर विलायक के अणुओं का विलयन में प्रवाह रोकने के लिए विलयन पर लगाया गया अतिरिक्त दाब परासरण दाब कहलाता है (π = CRT)।"
+                }
+              ],
+              pyqs: [
+                {
+                  year: "यूपी बोर्ड 2025, 2024, 2023",
+                  q: "हेनरी का नियम लिखिए तथा इसके दो प्रमुख अनुप्रयोग बताइए।",
+                  a: "संकेत: स्थिर ताप पर किसी द्रव में गैस की विलेयता उसके आंशिक दाब के समानुपाती होती है। अनुप्रयोग: सोडा वाटर बोतल व गहरे समुद्र में गोताखोरों के श्वसन में।"
+                }
+              ]
+            }
+          ],
+          "जीव विज्ञान": [
+            {
+              title: "पाठ 1: पुष्पी पादपों में लैंगिक जनन",
+              easySummary: [
+                "पुष्प आवृतबीजी पादपों का जनन अंग है, जहाँ परागण और निषेचन की क्रियाएँ संपन्न होती हैं।",
+                "द्विनिषेचन आवृतबीजी पौधों की प्रमुख विशेषता है, जिससे भ्रूण और भ्रूणपोष का निर्माण होता है।"
+              ],
+              importantQA: [
+                {
+                  q: "प्रश्न 1: स्वपरागण और परपरागण में क्या अंतर है?",
+                  a: "उत्तर: जब परागकण उसी पुष्प या उसी पौधे के दूसरे पुष्प के वर्तिकाग्र पर पहुँचते हैं तो स्वपरागण होता है; जब भिन्न पौधे के पुष्प पर पहुँचते हैं तो परपरागण कहलाता है।"
+                }
+              ],
+              pyqs: [
+                {
+                  year: "यूपी बोर्ड 2025, 2024, 2022",
+                  q: "द्विनिषेचन (Double Fertilization) को संक्षेप में समझाइए।",
+                  a: "संकेत: एक नर युग्मक अंड कोशिका से संलयित होकर युग्मनज (2n) तथा दूसरा ध्रुवीय केंद्रकों से संलयित होकर प्राथमिक भ्रूणपोष केंद्रक (3n) बनाता है।"
                 }
               ]
             }
@@ -649,14 +974,11 @@
         }
       }
     };
-
-    // State Management
-    let selectedClass = "Class 10th";
+        let selectedClass = Object.keys(syllabusData)[0];
     let selectedSubject = Object.keys(syllabusData[selectedClass].subjects)[0];
     let selectedLessonIndex = 0;
     let activeTab = "summary";
 
-    // 3D Tilt Effect on Hero Card
     const card3d = document.getElementById("hero3dCard");
     card3d.addEventListener("mousemove", (e) => {
       const rect = card3d.getBoundingClientRect();
@@ -664,9 +986,9 @@
       const y = e.clientY - rect.top;
       const centerX = rect.width / 2;
       const centerY = rect.height / 2;
-      const rotateX = ((y - centerY) / centerY) * -14;
-      const rotateY = ((x - centerX) / centerX) * 14;
-      card3d.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.03)`;
+      const rotateX = ((y - centerY) / centerY) * -15;
+      const rotateY = ((x - centerX) / centerX) * 15;
+      card3d.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.035)`;
     });
 
     card3d.addEventListener("mouseleave", () => {
@@ -733,10 +1055,9 @@
       const panel = document.getElementById("studyPanel");
       const lesson = syllabusData[selectedClass].subjects[selectedSubject][selectedLessonIndex];
 
-      // Re-trigger smooth entrance animation
       panel.style.animation = "none";
       panel.offsetHeight;
-      panel.style.animation = "panelReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1)";
+      panel.style.animation = "panel3dReveal 0.48s cubic-bezier(0.22, 1, 0.36, 1)";
 
       let contentHTML = "";
 
@@ -747,11 +1068,11 @@
       } else if (activeTab === "qa") {
         contentHTML = lesson.importantQA
           .map(
-            (item, i) => `
+            (item) => `
             <div class="qa-card">
               <div class="qa-top">
                 <div class="qa-q">${item.q}</div>
-                <button class="copy-btn" onclick="copyText(this, \`${item.q}\\n${item.a}\`)">📋 Copy for Notebook</button>
+                <button class="copy-btn" onclick="copyText(this, \`${item.q}\\n${item.a}\`)">📋 कॉपी करें</button>
               </div>
               <div class="qa-a">${item.a}</div>
             </div>
@@ -780,13 +1101,13 @@
 
         <div class="tabs">
           <button class="tab-btn ${activeTab === "summary" ? "active" : ""}" onclick="switchTab('summary')">
-            📖 Poore Path Ko Aasan Bhasha Mein Samjhein
+            📖 पूरे पाठ को आसान भाषा में समझें
           </button>
           <button class="tab-btn ${activeTab === "qa" ? "active" : ""}" onclick="switchTab('qa')">
-            ✍️ Important Q&A (Yaad & Copy Karein)
+            ✍️ कॉपी में लिखने व याद करने योग्य प्रश्न-उत्तर
           </button>
           <button class="tab-btn ${activeTab === "pyqs" ? "active" : ""}" onclick="switchTab('pyqs')">
-            🔥 Last 5 Years PYQs
+            🔥 पिछले 5 वर्षों के PYQs
           </button>
         </div>
 
@@ -802,7 +1123,7 @@
     function copyText(btn, text) {
       navigator.clipboard.writeText(text);
       const original = btn.textContent;
-      btn.textContent = "✅ Copied!";
+      btn.textContent = "✅ कॉपी हो गया!";
       setTimeout(() => (btn.textContent = original), 1600);
     }
 
