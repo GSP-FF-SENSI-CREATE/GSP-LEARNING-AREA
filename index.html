@@ -1,722 +1,827 @@
-
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GSP LEARN | Smart Study Platform</title>
-  <meta name="description" content="GSP LEARN - UP Board Class 10 और 12 के विद्यार्थियों के लिए Smart Learning Platform.">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
-
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UP Board 3D Study Hub — Class 10th & 12th</title>
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
+    :root {
+      --bg-dark: #070913;
+      --bg-card: rgba(20, 26, 48, 0.72);
+      --border-glow: rgba(99, 179, 237, 0.25);
+      --primary: #4f46e5;
+      --accent: #06b6d4;
+      --accent-2: #f43f5e;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
     }
 
-    html {
-      scroll-behavior: smooth;
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
     }
 
     body {
-      font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif;
-      background: #071426;
-      color: #f4f7ff;
+      background: radial-gradient(circle at top right, #131b3a, var(--bg-dark) 60%);
+      color: var(--text-main);
+      min-height: 100vh;
       overflow-x: hidden;
+      perspective: 1200px;
     }
 
-    :root {
-      --blue: #2563eb;
-      --cyan: #22d3ee;
-      --dark: #071426;
-      --card: #10233d;
-      --muted: #a8b6cc;
+    /* Background Animated 3D Orbs */
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      z-index: -1;
+      opacity: 0.45;
+      animation: floatOrb 12s infinite alternate ease-in-out;
+    }
+    .orb-1 {
+      width: 340px;
+      height: 340px;
+      background: #4f46e5;
+      top: -60px;
+      left: -80px;
+    }
+    .orb-2 {
+      width: 300px;
+      height: 300px;
+      background: #06b6d4;
+      bottom: 5%;
+      right: -60px;
+      animation-delay: -5s;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
+    @keyframes floatOrb {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(40px, -30px, 50px) scale(1.12); }
     }
 
-    button {
-      font: inherit;
-      cursor: pointer;
-    }
-
-    .container {
-      width: min(1150px, 90%);
-      margin: auto;
-    }
-
-    /* HEADER */
-
+    /* Navbar */
     header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 6%;
+      backdrop-filter: blur(14px);
+      background: rgba(7, 9, 19, 0.65);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(7, 20, 38, .92);
-      backdrop-filter: blur(15px);
-      border-bottom: 1px solid rgba(255,255,255,.08);
-    }
-
-    .navbar {
-      min-height: 76px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
     }
 
     .logo {
-      font-size: 25px;
+      font-size: 1.35rem;
       font-weight: 800;
-      letter-spacing: 1px;
-      color: white;
+      letter-spacing: 0.5px;
+      background: linear-gradient(90deg, #38bdf8, #818cf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      cursor: pointer;
     }
 
-    .logo span {
-      color: var(--cyan);
+    .nav-pill {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-main);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .nav-pill:hover {
+      background: var(--primary);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(79, 70, 229, 0.4);
     }
 
-    .nav-links {
+    /* Main Container */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 36px 20px 80px;
+    }
+
+    /* 3D Hero Section */
+    .hero-wrapper {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+      margin-bottom: 48px;
+    }
+
+    @media (max-width: 820px) {
+      .hero-wrapper {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+    }
+
+    .hero-text h1 {
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      line-height: 1.18;
+      margin-bottom: 14px;
+    }
+
+    .hero-text h1 span {
+      background: linear-gradient(90deg, #06b6d4, #818cf8, #f43f5e);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-text p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    /* Interactive 3D Floating Card */
+    .stage-3d {
+      perspective: 1000px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .card-3d {
+      width: 100%;
+      max-width: 360px;
+      background: linear-gradient(145deg, rgba(30, 41, 82, 0.85), rgba(15, 23, 42, 0.9));
+      border: 1px solid rgba(99, 179, 237, 0.35);
+      border-radius: 24px;
+      padding: 26px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.75), 0 0 30px rgba(79, 70, 229, 0.25);
+      transform-style: preserve-3d;
+      transition: transform 0.15s ease-out;
+      position: relative;
+    }
+
+    .card-3d-badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(6, 182, 212, 0.18);
+      color: #38bdf8;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      transform: translateZ(30px);
+    }
+
+    .card-3d h3 {
+      font-size: 1.35rem;
+      margin-bottom: 10px;
+      transform: translateZ(45px);
+    }
+
+    .card-3d p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      margin-bottom: 18px;
+      transform: translateZ(25px);
+    }
+
+    .card-3d-stats {
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 14px;
+      transform: translateZ(35px);
+      font-size: 0.82rem;
+      color: #cbd5e1;
+    }
+
+    /* Section Headings */
+    .section-title {
+      font-size: 1.25rem;
+      margin-bottom: 16px;
       display: flex;
       align-items: center;
-      gap: 28px;
+      gap: 10px;
     }
 
-    .nav-links a {
-      color: #c4d0e3;
-      font-size: 14px;
-      transition: .3s;
+    /* Class Selector Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
+      margin-bottom: 36px;
     }
 
-    .nav-links a:hover {
-      color: var(--cyan);
-    }
-
-    .nav-btn {
-      background: var(--blue);
-      color: white;
-      border: none;
-      padding: 11px 20px;
-      border-radius: 10px;
-      font-weight: 600;
-      transition: .3s;
-    }
-
-    .nav-btn:hover {
-      background: #1d4ed8;
-      transform: translateY(-2px);
-    }
-
-    .menu-btn {
-      display: none;
-      background: transparent;
-      border: 0;
-      color: white;
-      font-size: 27px;
-    }
-
-    /* HERO */
-
-    .hero {
+    .select-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 18px;
+      padding: 22px;
+      cursor: pointer;
+      backdrop-filter: blur(12px);
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
       position: relative;
-      padding: 100px 0 90px;
       overflow: hidden;
-      background:
-        radial-gradient(ellipse at 80% 20%, rgba(37,99,235,.24), transparent 40%),
-        radial-gradient(ellipse at 10% 80%, rgba(34,211,238,.12), transparent 35%);
     }
 
-    .hero-content {
-      max-width: 780px;
-      text-align: center;
-      margin: auto;
-      position: relative;
-      z-index: 2;
+    .select-card:hover {
+      transform: translateY(-6px) scale(1.015);
+      border-color: rgba(56, 189, 248, 0.5);
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.45);
     }
 
-    .hero-tag {
-      display: inline-block;
-      padding: 9px 17px;
-      border: 1px solid rgba(34,211,238,.35);
-      background: rgba(34,211,238,.08);
-      color: var(--cyan);
-      border-radius: 30px;
-      font-size: 13px;
-      margin-bottom: 25px;
+    .select-card.active {
+      border-color: #38bdf8;
+      background: linear-gradient(135deg, rgba(79, 70, 229, 0.32), rgba(6, 182, 212, 0.22));
+      box-shadow: 0 0 28px rgba(56, 189, 248, 0.28);
+      transform: translateY(-4px) scale(1.02);
     }
 
-    .hero h1 {
-      font-size: clamp(38px, 7vw, 68px);
-      line-height: 1.15;
-      font-weight: 800;
+    .select-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 6px;
+    }
+
+    .select-card p {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    /* Subject & Lesson Pills */
+    .pill-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .choice-pill {
+      padding: 12px 20px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--text-main);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .choice-pill:hover {
+      transform: translateY(-3px);
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .choice-pill.active {
+      background: linear-gradient(90deg, #4f46e5, #06b6d4);
+      border-color: transparent;
+      box-shadow: 0 10px 22px rgba(79, 70, 229, 0.4);
+      transform: scale(1.04);
+    }
+
+    /* Lesson Study Panel */
+    .study-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glow);
+      border-radius: 22px;
+      padding: 28px;
+      backdrop-filter: blur(16px);
+      animation: panelReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes panelReveal {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .lesson-header {
       margin-bottom: 22px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
 
-    .hero h1 span {
-      background: linear-gradient(90deg, #22d3ee, #60a5fa);
-      -webkit-background-clip: text;
-      color: transparent;
-    }
-
-    .hero p {
-      color: var(--muted);
-      font-size: 16px;
-      line-height: 1.9;
-      max-width: 650px;
-      margin: 0 auto 32px;
-    }
-
-    .hero-buttons {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
-
-    .primary-btn, .secondary-btn {
-      padding: 14px 25px;
-      border-radius: 11px;
-      font-weight: 600;
-      border: 1px solid transparent;
-      transition: .3s;
-    }
-
-    .primary-btn {
-      background: linear-gradient(90deg, #2563eb, #0891b2);
-      color: white;
-    }
-
-    .secondary-btn {
-      border-color: rgba(255,255,255,.2);
-      color: white;
-      background: rgba(255,255,255,.04);
-    }
-
-    .primary-btn:hover, .secondary-btn:hover {
-      transform: translateY(-4px);
-    }
-
-    .hero-stats {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 45px;
-      margin-top: 65px;
-    }
-
-    .stat h3 {
-      font-size: 27px;
-      color: var(--cyan);
-    }
-
-    .stat p {
-      font-size: 12px;
-      margin: 3px 0 0;
-    }
-
-    /* COMMON SECTION */
-
-    section {
-      padding: 80px 0;
-    }
-
-    .section-heading {
-      text-align: center;
-      margin-bottom: 45px;
-    }
-
-    .section-heading small {
-      color: var(--cyan);
-      font-weight: 600;
-      letter-spacing: 2px;
+    .lesson-header small {
+      color: #38bdf8;
+      font-weight: 700;
       text-transform: uppercase;
+      letter-spacing: 0.8px;
     }
 
-    .section-heading h2 {
-      font-size: clamp(27px, 4vw, 39px);
-      margin: 12px 0;
+    .lesson-header h2 {
+      font-size: 1.55rem;
+      margin-top: 4px;
     }
 
-    .section-heading p {
-      color: var(--muted);
-      font-size: 14px;
+    /* 3 Action Tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
     }
 
-    /* CLASS CARDS */
-
-    .classes {
-      background: #0a1a30;
+    .tab-btn {
+      flex: 1;
+      min-width: 190px;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(15, 23, 42, 0.7);
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .class-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 25px;
+    .tab-btn:hover {
+      color: #fff;
+      border-color: rgba(56, 189, 248, 0.4);
     }
 
-    .class-card {
-      position: relative;
-      overflow: hidden;
-      padding: 35px;
-      border-radius: 20px;
-      background: linear-gradient(145deg, #142c4b, #0d2039);
-      border: 1px solid rgba(255,255,255,.09);
-      transition: .35s;
+    .tab-btn.active {
+      background: rgba(56, 189, 248, 0.16);
+      color: #38bdf8;
+      border-color: #38bdf8;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(6, 182, 212, 0.2);
     }
 
-    .class-card:hover {
-      transform: translateY(-7px);
-      border-color: rgba(34,211,238,.5);
-      box-shadow: 0 15px 40px rgba(0,0,0,.2);
+    /* Tab Content Area */
+    .tab-content {
+      animation: fadeSlide 0.35s ease;
+      line-height: 1.75;
     }
 
-    .class-icon {
-      width: 65px;
-      height: 65px;
-      display: grid;
-      place-items: center;
-      background: rgba(34,211,238,.12);
-      border-radius: 17px;
-      font-size: 32px;
-      margin-bottom: 23px;
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateX(12px); }
+      to { opacity: 1; transform: translateX(0); }
     }
 
-    .class-card h3 {
-      font-size: 25px;
+    .summary-box {
+      background: rgba(15, 23, 42, 0.65);
+      border-left: 4px solid #38bdf8;
+      padding: 18px 20px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+
+    .qa-card {
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+      transition: transform 0.25s ease;
+    }
+
+    .qa-card:hover {
+      transform: translateX(4px);
+      border-color: rgba(129, 140, 248, 0.4);
+    }
+
+    .qa-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
       margin-bottom: 10px;
     }
 
-    .class-card p {
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.8;
-      margin-bottom: 25px;
+    .qa-q {
+      font-weight: 700;
+      color: #e2e8f0;
+      font-size: 1.02rem;
     }
 
-    .class-card button {
-      padding: 12px 20px;
-      background: var(--blue);
-      color: white;
-      border: none;
-      border-radius: 9px;
-      font-weight: 600;
+    .copy-btn {
+      background: rgba(79, 70, 229, 0.25);
+      border: 1px solid rgba(129, 140, 248, 0.4);
+      color: #c7d2fe;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
     }
 
-    /* SUBJECTS */
-
-    .subject-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
+    .copy-btn:hover {
+      background: #4f46e5;
+      color: #fff;
     }
 
-    .subject-card {
-      padding: 24px 18px;
-      text-align: center;
-      background: var(--card);
-      border: 1px solid rgba(255,255,255,.07);
-      border-radius: 15px;
-      transition: .3s;
+    .qa-a {
+      color: #cbd5e1;
+      font-size: 0.95rem;
     }
 
-    .subject-card:hover {
-      transform: translateY(-5px);
-      background: #163354;
-    }
-
-    .subject-card .emoji {
-      font-size: 30px;
-      margin-bottom: 12px;
-    }
-
-    .subject-card h3 {
-      font-size: 15px;
-    }
-
-    /* FEATURES */
-
-    .features {
-      background: #0a1a30;
-    }
-
-    .feature-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-    }
-
-    .feature-card {
-      padding: 27px;
-      background: #10233d;
-      border-radius: 16px;
-      border: 1px solid rgba(255,255,255,.07);
-    }
-
-    .feature-card .emoji {
-      font-size: 29px;
-    }
-
-    .feature-card h3 {
-      margin: 15px 0 9px;
-      font-size: 18px;
-    }
-
-    .feature-card p {
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.8;
-    }
-
-    /* ABOUT */
-
-    .about-box {
-      text-align: center;
-      max-width: 750px;
-      margin: auto;
-    }
-
-    .about-box p {
-      color: var(--muted);
-      line-height: 2;
-      font-size: 14px;
-    }
-
-    /* FOOTER */
-
-    footer {
-      background: #040d19;
-      padding: 35px 0;
-      border-top: 1px solid rgba(255,255,255,.07);
-    }
-
-    .footer-content {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 15px;
-    }
-
-    footer p {
-      color: #8fa1ba;
-      font-size: 12px;
-    }
-
-    /* COMING SOON */
-
-    .notice {
-      display: none;
-      position: fixed;
-      bottom: 22px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 200;
-      background: #163354;
-      border: 1px solid var(--cyan);
-      color: white;
-      padding: 13px 20px;
-      border-radius: 12px;
-      width: max-content;
-      max-width: 90%;
-      font-size: 13px;
-      box-shadow: 0 8px 30px rgba(0,0,0,.4);
-    }
-
-    @media(max-width: 750px) {
-      .nav-links {
-        display: none;
-        position: absolute;
-        top: 76px;
-        left: 0;
-        width: 100%;
-        padding: 22px;
-        background: #0b1d34;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 20px;
-      }
-
-      .nav-links.show {
-        display: flex;
-      }
-
-      .nav-btn {
-        width: 100%;
-      }
-
-      .menu-btn {
-        display: block;
-      }
-
-      .hero {
-        padding: 75px 0 65px;
-      }
-
-      .hero-stats {
-        gap: 25px;
-      }
-
-      .class-grid, .feature-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .subject-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      section {
-        padding: 65px 0;
-      }
-    }
-
-    @media(max-width: 400px) {
-      .subject-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .class-card {
-        padding: 25px;
-      }
+    .pyq-badge {
+      display: inline-block;
+      background: rgba(244, 63, 94, 0.2);
+      color: #fda4af;
+      border: 1px solid rgba(244, 63, 94, 0.4);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      margin-bottom: 8px;
     }
   </style>
 </head>
-
 <body>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
 
   <header>
-    <div class="container navbar">
-      <a href="#home" class="logo">GSP <span>LEARN</span></a>
-
-      <nav class="nav-links" id="navLinks">
-        <a href="#home" onclick="closeMenu()">Home</a>
-        <a href="#classes" onclick="closeMenu()">Classes</a>
-        <a href="#subjects" onclick="closeMenu()">Subjects</a>
-        <a href="#features" onclick="closeMenu()">Features</a>
-        <a href="#about" onclick="closeMenu()">About</a>
-        <button class="nav-btn" onclick="goToClasses()">Start Learning</button>
-      </nav>
-
-      <button class="menu-btn" onclick="toggleMenu()" aria-label="Open menu">☰</button>
-    </div>
+    <div class="logo" onclick="resetHome()">UP BOARD 3D HUB</div>
+    <button class="nav-pill" onclick="scrollToStudy()">Padhai Shuru Karein ↓</button>
   </header>
 
-  <main>
-    <!-- HERO SECTION -->
-    <section class="hero" id="home">
-      <div class="container">
-        <div class="hero-content">
-          <div class="hero-tag">🎓 UP BOARD STUDENTS LEARNING PLATFORM</div>
+  <main class="container">
+    <!-- 3D Hero Section -->
+    <section class="hero-wrapper">
+      <div class="hero-text">
+        <h1>UP Board Class 10th & 12th <span>Smart 3D Study</span></h1>
+        <p>
+          Har subject aur har chapter ko aasan bhasha mein samjhein, copy mein likhne layak Important Q&A yaad karein, aur Last 5 Years PYQs ek hi click mein taiyaar karein.
+        </p>
+      </div>
 
-          <h1>
-            पढ़ाई अब होगी<br>
-            <span>Smart और आसान!</span>
-          </h1>
-
+      <div class="stage-3d">
+        <div class="card-3d" id="hero3dCard">
+          <span class="card-3d-badge">UP BOARD SPECIAL</span>
+          <h3>All-In-One Chapter Kit</h3>
           <p>
-            Welcome to GSP LEARN. यहाँ Class 10 और Class 12 के विद्यार्थियों
-            के लिए Notes, Questions, MCQ Practice और Study Material
-            एक ही जगह उपलब्ध कराने का लक्ष्य है।
+            Cursor ghumayein ya card ko touch karein — 3D interactive preview ke saath har lesson ab aur bhi aasan.
           </p>
-
-          <div class="hero-buttons">
-            <button class="primary-btn" onclick="goToClasses()">Start Learning →</button>
-            <a href="#features" class="secondary-btn">Explore Features</a>
-          </div>
-
-          <div class="hero-stats">
-            <div class="stat">
-              <h3>10th</h3>
-              <p>Class 10</p>
-            </div>
-            <div class="stat">
-              <h3>12th</h3>
-              <p>Class 12</p>
-            </div>
-            <div class="stat">
-              <h3>24/7</h3>
-              <p>Learn Anytime</p>
-            </div>
+          <div class="card-3d-stats">
+            <span>📖 Easy Path</span>
+            <span>✍️ Copy Q&A</span>
+            <span>🔥 5-Yr PYQs</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- CLASSES SECTION -->
-    <section class="classes" id="classes">
-      <div class="container">
-        <div class="section-heading">
-          <small>Choose Your Class</small>
-          <h2>अपनी कक्षा चुनें</h2>
-          <p>अपनी कक्षा के अनुसार पढ़ाई शुरू करें।</p>
-        </div>
+    <!-- Step 1: Select Class -->
+    <div id="studyZone">
+      <h2 class="section-title">1. Apni Class Chunein</h2>
+      <div class="grid-2" id="classContainer"></div>
 
-        <div class="class-grid">
-          <div class="class-card">
-            <div class="class-icon">📘</div>
-            <h3>Class 10th</h3>
-            <p>
-              UP Board कक्षा 10 के लिए सभी मुख्य विषयों का
-              Study Material, Notes और Practice Questions.
-            </p>
-            <button onclick="selectClass(10)">Explore Class 10 →</button>
-          </div>
+      <!-- Step 2: Select Subject -->
+      <h2 class="section-title">2. Subject Select Karein</h2>
+      <div class="pill-grid" id="subjectContainer"></div>
 
-          <div class="class-card">
-            <div class="class-icon">📚</div>
-            <h3>Class 12th</h3>
-            <p>
-              UP Board कक्षा 12 के लिए विषयवार अध्ययन सामग्री,
-              Important Questions और MCQ Practice.
-            </p>
-            <button onclick="selectClass(12)">Explore Class 12 →</button>
-          </div>
-        </div>
-      </div>
-    </section>
+      <!-- Step 3: Select Lesson -->
+      <h2 class="section-title">3. Lesson (Path) Select Karein</h2>
+      <div class="pill-grid" id="lessonContainer"></div>
 
-    <!-- SUBJECTS SECTION -->
-    <section id="subjects">
-      <div class="container">
-        <div class="section-heading">
-          <small>Study Subjects</small>
-          <h2>मुख्य विषय</h2>
-          <p>हर विषय की पढ़ाई के लिए एक ही प्लेटफॉर्म।</p>
-        </div>
-
-        <div class="subject-grid">
-          <div class="subject-card"><div class="emoji">📖</div><h3>Hindi</h3></div>
-          <div class="subject-card"><div class="emoji">🔤</div><h3>English</h3></div>
-          <div class="subject-card"><div class="emoji">🔬</div><h3>Science</h3></div>
-          <div class="subject-card"><div class="emoji">🌍</div><h3>Social Science</h3></div>
-          <div class="subject-card"><div class="emoji">➗</div><h3>Mathematics</h3></div>
-          <div class="subject-card"><div class="emoji">⚛️</div><h3>Physics</h3></div>
-          <div class="subject-card"><div class="emoji">🧪</div><h3>Chemistry</h3></div>
-          <div class="subject-card"><div class="emoji">🧬</div><h3>Biology</h3></div>
-          <div class="subject-card"><div class="emoji">🎨</div><h3>Drawing</h3></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- FEATURES SECTION -->
-    <section class="features" id="features">
-      <div class="container">
-        <div class="section-heading">
-          <small>Why GSP LEARN?</small>
-          <h2>हमारे Learning Features</h2>
-          <p>बेहतर तैयारी के लिए जरूरी सुविधाएँ।</p>
-        </div>
-
-        <div class="feature-grid">
-          <div class="feature-card">
-            <div class="emoji">📚</div>
-            <h3>Chapter Wise Notes</h3>
-            <p>हर अध्याय के अनुसार व्यवस्थित Notes और Theory.</p>
-          </div>
-
-          <div class="feature-card">
-            <div class="emoji">❓</div>
-            <h3>Important Questions</h3>
-            <p>अभ्यास के लिए महत्वपूर्ण प्रश्न और उनके उत्तर।</p>
-          </div>
-
-          <div class="feature-card">
-            <div class="emoji">📝</div>
-            <h3>MCQ Practice</h3>
-            <p>अपनी तैयारी जाँचने के लिए Interactive Quiz.</p>
-          </div>
-
-          <div class="feature-card">
-            <div class="emoji">📄</div>
-            <h3>Short Notes</h3>
-            <p>Revision के लिए छोटे और व्यवस्थित Notes.</p>
-          </div>
-
-          <div class="feature-card">
-            <div class="emoji">🎯</div>
-            <h3>Exam Preparation</h3>
-            <p>परीक्षा की तैयारी के लिए उपयोगी अभ्यास सामग्री।</p>
-          </div>
-
-          <div class="feature-card">
-            <div class="emoji">📱</div>
-            <h3>Mobile Friendly</h3>
-            <p>मोबाइल, टैबलेट और कंप्यूटर पर आसान उपयोग।</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ABOUT SECTION -->
-    <section id="about">
-      <div class="container">
-        <div class="about-box">
-          <div class="section-heading">
-            <small>About Us</small>
-            <h2>About GSP LEARN</h2>
-          </div>
-
-          <p>
-            GSP LEARN एक Educational Website Project है जिसका उद्देश्य
-            UP Board के Class 10 और Class 12 के विद्यार्थियों को
-            व्यवस्थित Study Material और Practice सुविधाएँ एक ही जगह देना है।
-            हमारा लक्ष्य पढ़ाई को सरल, उपयोगी और सभी डिवाइस पर सुलभ बनाना है।
-          </p>
-        </div>
-      </div>
-    </section>
+      <!-- Step 4: Lesson Content Box -->
+      <div class="study-panel" id="studyPanel"></div>
+    </div>
   </main>
 
-  <!-- FOOTER -->
-  <footer>
-    <div class="container footer-content">
-      <a href="#home" class="logo">GSP <span>LEARN</span></a>
-      <p>© <span id="year"></span> GSP LEARN. All Rights Reserved.</p>
-      <p>Learn Smart. Grow Better.</p>
-    </div>
-  </footer>
-
-  <div class="notice" id="notice" role="status"></div>
-
   <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
+    // ==========================================
+    // YAHAN APNA UP BOARD DATA ADD YA EDIT KAREIN
+    // ==========================================
+    const syllabusData = {
+      "Class 10th": {
+        subtitle: "High School — Hindi, English, Maths, Science, SST",
+        subjects: {
+          "Science (Vigyan)": [
+            {
+              title: "Chapter 1: Rasayanik Abhikriyaein evam Samikaran",
+              easySummary: [
+                "Jab do ya do se adhik padarth milkar naye gunon wale padarth banate hain, use Rasayanik Abhikriya (Chemical Reaction) kehte hain.",
+                "Samikaran Santulan (Balancing): Abhikarak (Reactants) aur Utpad (Products) ke dono taraf har tatva ke parmanuon ki sankhya barabar honi chahiye.",
+                "Mukhya Prakar: Sanyojan (Combination), Viyojan (Decomposition), Visthapan (Displacement), aur Upchayan-Apchayan (Redox)."
+              ],
+              importantQA: [
+                {
+                  q: "Prashn 1: Vayu mein jalane se pehle magnesium ribbon ko saaf kyon kiya jata hai?",
+                  a: "Uttar: Magnesium ribbon ke upar nami aur oxygen ke karan Magnesium Oxide ki parat jam jati hai. Is parat ko hatane ke liye regmal se saaf kiya jata hai taaki woh aasani se jal sake."
+                },
+                {
+                  q: "Prashn 2: Ushmashepi (Exothermic) aur Ushmasoshi (Endothermic) abhikriya mein kya antar hai?",
+                  a: "Uttar: Jin abhikriyaon mein utpad ke saath ushma (heat) nikalti hai unhe Ushmashepi kehte hain (jaise shwasan). Jin abhikriyaon mein ushma avshoshit hoti hai unhe Ushmasoshi kehte hain."
+                }
+              ],
+              pyqs: [
+                {
+                  year: "UP Board 2024, 2022",
+                  q: "Redox abhikriya kise kehte hain? Ek udaharan dekar samjhaiye.",
+                  a: "Hint: Jis abhikriya mein ek padarth ka upchayan (oxidation) aur doosre ka apchayan (reduction) ek saath hota hai. Udaharan: CuO + H2 → Cu + H2O."
+                },
+                {
+                  year: "UP Board 2025, 2023",
+                  q: "Vikritgandhita (Rancidity) kya hai? Isse bachav ke do upay likhiye.",
+                  a: "Hint: Tel aur vasa yukt khadya padarthon ka upchayit hokar swad aur gandh badalna. Bachav: Vayurodhi dibbon mein rakhna aur chips ke packet mein Nitrogen gas bharna."
+                }
+              ]
+            },
+            {
+              title: "Chapter 2: Amla, Ksharak evam Lavan",
+              easySummary: [
+                "Amla (Acid): Swad mein khatte hote hain aur neele litmus paper ko laal kar dete hain (jaise HCl, H2SO4).",
+                "Ksharak (Base): Swad mein kadve hote hain aur laal litmus ko neela kar dete hain (jaise NaOH).",
+                "pH Scale: 0 se 14 tak hota hai. 7 se kam Amliya, 7 Udasin (Shuddh Jal), aur 7 se adhik Kshariya."
+              ],
+              importantQA: [
+                {
+                  q: "Prashn 1: Plaster of Paris (POP) ko ardrarodhi bartan mein kyon rakha jata hai?",
+                  a: "Uttar: Nami ke sampark mein aane par Plaster of Paris jal se abhikriya karke kathor padarth Gypsum bana leta hai, jisse iske gun nasht ho jate hain."
+                }
+              ],
+              pyqs: [
+                {
+                  year: "UP Board 2025, 2023, 2021",
+                  q: "Baking Soda (Khane ka soda) banane ki vidhi tatha do upyog likhiye.",
+                  a: "Hint: NaCl + H2O + CO2 + NH3 → NH4Cl + NaHCO3. Upyog: Bakery mein aur Antacid ke roop mein."
+                }
+              ]
+            }
+          ],
+          "Hindi (Gadya & Padya)": [
+            {
+              title: "Chapter 1: Mitrata (Acharya Ramchandra Shukla)",
+              easySummary: [
+                "Acharya Shukla ji ne bataya hai ki yuva avastha mein sahi mitra ka chunav jeevan ki safalta aur asafalta tay karta hai.",
+                "Saccha mitra wahi hai jo humein buraiyon se bachaye, utsah badhaye aur har kathin samay mein sahi marg dikhaye."
+              ],
+              importantQA: [
+                {
+                  q: "Prashn 1: Kushang ka jwar sabse bhayanak kyon hota hai?",
+                  a: "Uttar: Kushang (buri sangat) ka jwar keval neeti aur sadvritti ka hi naash nahi karta, balki buddhi ka bhi kshay karta hai aur manushya ko patan ke gaddhe mein gira deta hai."
+                }
+              ],
+              pyqs: [
+                {
+                  year: "UP Board 2025, 2024, 2022",
+                  q: "Acharya Ramchandra Shukla ka jeevan parichay dete hue unki do pramukh rachnaon ke naam likhiye.",
+                  a: "Hint: Janm 1884 Basti (Agona). Rachnayein: Chintamani, Hindi Sahitya ka Itihas."
+                }
+              ]
+            }
+          ],
+          "Mathematics (Ganit)": [
+            {
+              title: "Chapter 1: Vastavik Sankhyayein (Real Numbers)",
+              easySummary: [
+                "Ankganit ki Aadharbhoot Pramey: Har bhajya sankhya ko abhajya sankhyaon ke gunanfal ke roop mein likha ja sakta hai.",
+                "Formula: Do sankhyaon ke liye HCF(a, b) × LCM(a, b) = a × b."
+              ],
+              importantQA: [
+                {
+                  q: "Prashn 1: Siddh kijiye ki √5 ek aparimey (irrational) sankhya hai.",
+                  a: "Uttar: Virodhabhas vidhi se maana √5 = p/q (jahan p aur q sah-abhajya hain). Dono taraf varg karne par 5q² = p², isse siddh hota hai ki p aur q dono 5 se vibhajya hain, jo hamari kalpana ke vipreet hai."
+                }
+              ],
+              pyqs: [
+                {
+                  year: "UP Board 2026, 2024, 2023",
+                  q: "Yadi HCF(306, 657) = 9 hai, toh LCM(306, 657) gyat kijiye.",
+                  a: "Hint: LCM = (306 × 657) / 9 = 22338."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "Class 12th": {
+        subtitle: "Intermediate — Physics, Chemistry, Maths, Biology, Hindi",
+        subjects: {
+          "Physics (Bhautik Vigyan)": [
+            {
+              title: "Chapter 1: Vaidyut Avesh tatha Kshetra",
+              easySummary: [
+                "Coulomb ka Niyam: Do sthir bindu aveshon ke beech lagne wala akarshan ya pratikarshan bal unke parimanon ke gunanfal ke anukramanupati aur beech ki doori ke varg ke vyutkramanupati hota hai.",
+                "Gauss ki Pramey: Kisi band prishth se guzarne wala kul vaidyut flux uske andar upasthit kul avesh ka 1/ε₀ guna hota hai."
+              ],
+              importantQA: [
+                {
+                  q: "Prashn 1: Vaidyut Dwidhruv Aghurn (Electric Dipole Moment) ki paribhasha aur matrak likhiye.",
+                  a: "Uttar: Kisi ek avesh ke pariman tatha dono aveshon ke beech ki alp doori (2l) ke gunanfal ko vaidyut dwidhruv aghurn (p = q × 2l) kehte hain. Iska SI matrak Coulomb-meter (C·m) hai."
+                }
+              ],
+              pyqs: [
+                {
+                  year: "UP Board 2025, 2024, 2022",
+                  q: "Gauss ki pramey likhiye tatha iski sahayata se anant lambai ke ek saman aaveshit seedhe taar ke nikat vaidyut kshetra ki teevrata ka sutra prapt kijiye.",
+                  a: "Hint: Φ = q / ε₀; E = λ / (2πε₀r)."
+                }
+              ]
+            }
+          ],
+          "Chemistry (Rasayan Vigyan)": [
+            {
+              title: "Chapter 1: Vilayan (Solutions)",
+              easySummary: [
+                "Molarity (M): 1 litre vilayan mein ghule hue viley ke molon ki sankhya.",
+                "Raoult ka Niyam: Vashpsheel dravon ke vilayan mein pratyek avayav ka aanshik vashp daab uske mol ansh ke samanupati hota hai."
+              ],
+              importantQA: [
+                {
+                                  q: "Prashn 1: Parasarani Daab (Osmotic Pressure) kise kehte hain?",
+                  a: "Uttar: Ardhpargamya jhilli (SPM) se hokar vilayak ke anuon ka vilayan mein pravah rokne ke liye vilayan par lagaya gaya atirikt daab parasarani daab kehlata hai (π = CRT)."
+                }
+              ],
+              pyqs: [
+                {
+                  year: "UP Board 2025, 2023",
+                  q: "Henry ka niyam likhiye tatha iske do mahatvapurna anupryog batayein.",
+                  a: "Hint: Sthir taap par kisi gas ki drav mein vileyta gas ke daab ke samanupati hoti hai. Anupryog: Soda water bottles aur gahre samudra mein gotakhoron ke shwasan mein."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    };
 
-    function goToClasses() {
-      document.getElementById("classes").scrollIntoView({
-        behavior: "smooth"
+    // State Management
+    let selectedClass = "Class 10th";
+    let selectedSubject = Object.keys(syllabusData[selectedClass].subjects)[0];
+    let selectedLessonIndex = 0;
+    let activeTab = "summary";
+
+    // 3D Tilt Effect on Hero Card
+    const card3d = document.getElementById("hero3dCard");
+    card3d.addEventListener("mousemove", (e) => {
+      const rect = card3d.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+      const rotateX = ((y - centerY) / centerY) * -14;
+      const rotateY = ((x - centerX) / centerX) * 14;
+      card3d.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.03)`;
+    });
+
+    card3d.addEventListener("mouseleave", () => {
+      card3d.style.transform = `rotateX(0deg) rotateY(0deg) scale(1)`;
+    });
+
+    function renderClasses() {
+      const container = document.getElementById("classContainer");
+      container.innerHTML = "";
+      Object.keys(syllabusData).forEach((cls) => {
+        const div = document.createElement("div");
+        div.className = `select-card ${cls === selectedClass ? "active" : ""}`;
+        div.innerHTML = `
+          <h3>🎓 ${cls}</h3>
+          <p>${syllabusData[cls].subtitle}</p>
+        `;
+        div.onclick = () => {
+          selectedClass = cls;
+          selectedSubject = Object.keys(syllabusData[cls].subjects)[0];
+          selectedLessonIndex = 0;
+          activeTab = "summary";
+          renderAll();
+        };
+        container.appendChild(div);
       });
     }
 
-    function selectClass(classNumber) {
-      showNotice(
-        "Class " + classNumber + " का पूरा Study Section अगले चरण में जोड़ा जाएगा।"
-      );
+    function renderSubjects() {
+      const container = document.getElementById("subjectContainer");
+      container.innerHTML = "";
+      const subjects = Object.keys(syllabusData[selectedClass].subjects);
+      subjects.forEach((subj) => {
+        const btn = document.createElement("button");
+        btn.className = `choice-pill ${subj === selectedSubject ? "active" : ""}`;
+        btn.textContent = subj;
+        btn.onclick = () => {
+          selectedSubject = subj;
+          selectedLessonIndex = 0;
+          activeTab = "summary";
+          renderAll();
+        };
+        container.appendChild(btn);
+      });
     }
 
-    function showNotice(message) {
-      const notice = document.getElementById("notice");
-      notice.textContent = message;
-      notice.style.display = "block";
-
-      clearTimeout(window.noticeTimer);
-      window.noticeTimer = setTimeout(() => {
-        notice.style.display = "none";
-      }, 3000);
+    function renderLessons() {
+      const container = document.getElementById("lessonContainer");
+      container.innerHTML = "";
+      const lessons = syllabusData[selectedClass].subjects[selectedSubject];
+      lessons.forEach((lesson, idx) => {
+        const btn = document.createElement("button");
+        btn.className = `choice-pill ${idx === selectedLessonIndex ? "active" : ""}`;
+        btn.textContent = lesson.title;
+        btn.onclick = () => {
+          selectedLessonIndex = idx;
+          activeTab = "summary";
+          renderAll();
+        };
+        container.appendChild(btn);
+      });
     }
 
-    function toggleMenu() {
-      document.getElementById("navLinks").classList.toggle("show");
+    function renderStudyPanel() {
+      const panel = document.getElementById("studyPanel");
+      const lesson = syllabusData[selectedClass].subjects[selectedSubject][selectedLessonIndex];
+
+      // Re-trigger smooth entrance animation
+      panel.style.animation = "none";
+      panel.offsetHeight;
+      panel.style.animation = "panelReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1)";
+
+      let contentHTML = "";
+
+      if (activeTab === "summary") {
+        contentHTML = lesson.easySummary
+          .map((point) => `<div class="summary-box">💡 ${point}</div>`)
+          .join("");
+      } else if (activeTab === "qa") {
+        contentHTML = lesson.importantQA
+          .map(
+            (item, i) => `
+            <div class="qa-card">
+              <div class="qa-top">
+                <div class="qa-q">${item.q}</div>
+                <button class="copy-btn" onclick="copyText(this, \`${item.q}\\n${item.a}\`)">📋 Copy for Notebook</button>
+              </div>
+              <div class="qa-a">${item.a}</div>
+            </div>
+          `
+          )
+          .join("");
+      } else if (activeTab === "pyqs") {
+        contentHTML = lesson.pyqs
+          .map(
+            (item) => `
+            <div class="qa-card">
+              <span class="pyq-badge">🔥 ${item.year}</span>
+              <div class="qa-q" style="margin-bottom:8px;">${item.q}</div>
+              <div class="qa-a">${item.a}</div>
+            </div>
+          `
+          )
+          .join("");
+      }
+
+      panel.innerHTML = `
+        <div class="lesson-header">
+          <small>${selectedClass} • ${selectedSubject}</small>
+          <h2>${lesson.title}</h2>
+        </div>
+
+        <div class="tabs">
+          <button class="tab-btn ${activeTab === "summary" ? "active" : ""}" onclick="switchTab('summary')">
+            📖 Poore Path Ko Aasan Bhasha Mein Samjhein
+          </button>
+          <button class="tab-btn ${activeTab === "qa" ? "active" : ""}" onclick="switchTab('qa')">
+            ✍️ Important Q&A (Yaad & Copy Karein)
+          </button>
+          <button class="tab-btn ${activeTab === "pyqs" ? "active" : ""}" onclick="switchTab('pyqs')">
+            🔥 Last 5 Years PYQs
+          </button>
+        </div>
+
+        <div class="tab-content">${contentHTML}</div>
+      `;
     }
 
-    function closeMenu() {
-      document.getElementById("navLinks").classList.remove("show");
+    function switchTab(tab) {
+      activeTab = tab;
+      renderStudyPanel();
     }
+
+    function copyText(btn, text) {
+      navigator.clipboard.writeText(text);
+      const original = btn.textContent;
+      btn.textContent = "✅ Copied!";
+      setTimeout(() => (btn.textContent = original), 1600);
+    }
+
+    function scrollToStudy() {
+      document.getElementById("studyZone").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function resetHome() {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderAll() {
+      renderClasses();
+      renderSubjects();
+      renderLessons();
+      renderStudyPanel();
+    }
+
+    renderAll();
   </script>
-
 </body>
 </html>
