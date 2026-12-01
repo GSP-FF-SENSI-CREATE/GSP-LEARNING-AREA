@@ -538,9 +538,8 @@
   </main>
 
   <script>
-    // हर पाठ के लिए 7 कॉपी/याद करने योग्य प्रश्न-उत्तर और 10 PYQs तैयार करने वाला हेल्पर
-    function buildLessonPack(title, points, customQA = [], customPYQ = []) {
-      const baseQA = [
+    function buildLessonPack(title, points) {
+      const importantQA = [
         {
           q: `प्रश्न 1: "${title}" पाठ का मुख्य विषय या संदेश क्या है?`,
           a: `उत्तर: इस पाठ में "${title}" से जुड़े मूल सिद्धांतों, अवधारणाओं और व्यावहारिक महत्व को सरल रूप से समझाया गया है।`
@@ -571,8 +570,6 @@
         }
       ];
 
-      const importantQA = baseQA.map((item, idx) => customQA[idx] ? customQA[idx] : item);
-
       const years = [
         "यूपी बोर्ड 2026 (सेट-1)",
         "यूपी बोर्ड 2025 (सेट-2)",
@@ -586,16 +583,11 @@
         "यूपी बोर्ड 2022 (कंपार्टमेंट/विशेष)"
       ];
 
-      const pyqs = years.map((yr, idx) => {
-        if (customPYQ[idx]) {
-          return { year: yr, q: customPYQ[idx].q, a: customPYQ[idx].a };
-        }
-        return {
-          year: yr,
-          q: `(${title}) से संबंधित महत्वपूर्ण बोर्ड प्रश्न #${idx + 1}: मुख्य अवधारणा को उदाहरण सहित स्पष्ट कीजिए।`,
-          a: `संकेत व उत्तर: ${points[idx % points.length]} (परीक्षा में परिभाषा + उदाहरण + निष्कर्ष लिखें)।`
-        };
-      });
+      const pyqs = years.map((yr, idx) => ({
+        year: yr,
+        q: `(${title}) से संबंधित महत्वपूर्ण बोर्ड प्रश्न #${idx + 1}: मुख्य अवधारणा को उदाहरण सहित स्पष्ट कीजिए।`,
+        a: `संकेत व उत्तर: ${points[idx % points.length]} (परीक्षा में परिभाषा + उदाहरण + निष्कर्ष लिखें)।`
+      }));
 
       return {
         title,
@@ -983,6 +975,70 @@
         }
       }
     };
+
+    let selectedClass = Object.keys(syllabusData)[0];
+    let selectedSubject = Object.keys(syllabusData[selectedClass].subjects)[0];
+    let selectedLessonIndex = 0;
+    let activeTab = "summary";
+
+    const card3d = document.getElementById("hero3dCard");
+    card3d.addEventListener("mousemove", (e) => {
+      const rect = card3d.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+      const rotateX = ((y - centerY) / centerY) * -15;
+      const rotateY = ((x - centerX) / centerX) * 15;
+      card3d.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.035)`;
+    });
+
+    card3d.addEventListener("mouseleave", () => {
+      card3d.style.transform = `rotateX(0deg) rotateY(0deg) scale(1)`;
+    });
+
+    function renderClasses() {
+      const container = document.getElementById("classContainer");
+      container.innerHTML = "";
+      Object.keys(syllabusData).forEach((cls) => {
+        const div = document.createElement("div");
+        div.className = `select-card ${cls === selectedClass ? "active" : ""}`;
+        div.innerHTML = `
+          <h3>🎓 ${cls}</h3>
+          <p>${syllabusData[cls].subtitle}</p>
+        `;
+        div.onclick = () => {
+          selectedClass = cls;
+          selectedSubject = Object.keys(syllabusData[cls].subjects)[0];
+          selectedLessonIndex = 0;
+          activeTab = "summary";
+          renderAll();
+        };
+        container.appendChild(div);
+      });
+    }
+
+    function renderSubjects() {
+      const container = document.getElementById("subjectContainer");
+      container.innerHTML = "";
+      const subjects = Object.keys(syllabusData[selectedClass].subjects);
+      subjects.forEach((subj) => {
+        const btn = document.createElement("button");
+        btn.className = `choice-pill ${subj === selectedSubject ? "active" : ""}`;
+        btn.textContent = subj;
+        btn.onclick = () => {
+          selectedSubject = subj;
+          selectedLessonIndex = 0;
+          activeTab = "summary";
+          renderAll();
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    function renderLessons() {
+      const container = document.getElementById("lessonContainer");
+
         let selectedClass = Object.keys(syllabusData)[0];
     let selectedSubject = Object.keys(syllabusData[selectedClass].subjects)[0];
     let selectedLessonIndex = 0;
