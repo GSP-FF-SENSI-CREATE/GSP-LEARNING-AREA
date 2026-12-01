@@ -865,6 +865,127 @@ function renderViewer() {
       </button>
       <button class="mode-tab ${state.tabMode === "qa" ?
                                 
-      
+       "active" : ""}" onclick="setTab('qa')">
+        ✍️ प्रश्न-उत्तर (याद करें व कॉपी में लिखें)
+      </button>
+      <button class="mode-tab ${state.tabMode === "pyq" ? "active" : ""}" onclick="setTab('pyq')">
+        🔥 पिछले 5 वर्षों के 10 PYQs
+      </button>
+      ${
+        hasMCQ
+          ? `<button class="mode-tab ${state.tabMode === "mcq" ? "active" : ""}" onclick="setTab('mcq')">✅ MCQs</button>`
+          : ""
+      }
+      ${
+        isMath
+          ? `<button class="mode-tab" onclick="openFormulaPage()">📐 अलग गणित सूत्र पेज खोलें</button>`
+          : ""
+      }
+    </div>
+
+    <div class="mode-body">${bodyHTML}</div>
+  `;
+}
+
+function setTab(mode) {
+  state.tabMode = mode;
+  renderViewer();
+}
+
+function copyNote(btn, text) {
+  navigator.clipboard.writeText(text);
+  const old = btn.textContent;
+  btn.textContent = "✅ कॉपी हो गया!";
+  setTimeout(() => {
+    btn.textContent = old;
+  }, 1500);
+}
+
+function openFormulaPage() {
+  state.isFormulaPage = true;
+  state.formulaClass = state.className;
+  document.getElementById("studyWorkspace").classList.add("hidden-view");
+  document.getElementById("formulaPageView").classList.remove("hidden-view");
+  renderFormulaPage();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function closeFormulaPage() {
+  state.isFormulaPage = false;
+  document.getElementById("formulaPageView").classList.add("hidden-view");
+  document.getElementById("studyWorkspace").classList.remove("hidden-view");
+  renderPortal();
+}
+
+function renderFormulaPage() {
+  const tabsBox = document.getElementById("formulaClassTabs");
+  const gridBox = document.getElementById("formulaChaptersList");
+  tabsBox.innerHTML = "";
+
+  Object.keys(PORTAL_DATA).forEach((cls) => {
+    const btn = document.createElement("button");
+    btn.className = `select-pill ${cls === state.formulaClass ? "selected" : ""}`;
+    btn.textContent = `${cls} के सूत्र`;
+    btn.onclick = () => {
+      state.formulaClass = cls;
+      renderFormulaPage();
+    };
+    tabsBox.appendChild(btn);
+  });
+
+  const list = PORTAL_DATA[state.formulaClass].mathFormulas;
+  gridBox.innerHTML = list
+    .map(
+      (entry) => `
+      <div class="formula-box">
+        <h3>${entry.chapter}</h3>
+        ${entry.formulas.map((f) => `<div class="formula-line">${f}</div>`).join("")}
+      </div>
+    `
+    )
+    .join("");
+}
+
+function jumpToSection(id) {
+  if (state.isFormulaPage) {
+    closeFormulaPage();
+  }
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: "smooth" });
+}
+
+function resetToTop() {
+  if (state.isFormulaPage) {
+    closeFormulaPage();
+  }
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function init3DTilt() {
+  const card = document.getElementById("heroTiltCard");
+  if (!card) return;
+  card.addEventListener("mousemove", (e) => {
+    const r = card.getBoundingClientRect();
+    const rx = ((e.clientY - r.top - r.height / 2) / (r.height / 2)) * -14;
+    const ry = ((e.clientX - r.left - r.width / 2) / (r.width / 2)) * 14;
+    card.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg) scale(1.03)`;
+  });
+  card.addEventListener("mouseleave", () => {
+    card.style.transform = "rotateX(0deg) rotateY(0deg) scale(1)";
+  });
+}
+
+function renderPortal() {
+  syncSelectionDefaults();
+  renderClasses();
+  renderSubjects();
+  renderSubSections();
+  renderLessons();
+  renderViewer();
+}
+
+init3DTilt();
+renderPortal();
+
               
                          
